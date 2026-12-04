@@ -1,0 +1,342 @@
+{
+  "version": "1.0.3",
+  "started": "2026-12-04T11:39:50.113Z",
+  "exceptions": [],
+  "consoleErrors": [],
+  "objectives": [
+    {
+      "i": 0,
+      "text": "کتیبهها را بخوان و سه صفحه را به ترتیب نمادها تنظیم کن",
+      "chip": true,
+      "name": "شهر گمشده",
+      "nonEmpty": true,
+      "guard": true
+    },
+    {
+      "i": 1,
+      "text": "لوح مخزن را بخوان و سطح آب را تنظیم کن",
+      "chip": true,
+      "name": "شهر زیر آب",
+      "nonEmpty": true,
+      "guard": true
+    },
+    {
+      "i": 2,
+      "text": "اسناد حادثه را بخوان و تقویم مکانیکی را بازسازی کن",
+      "chip": true,
+      "name": "رصدخانه باستانی",
+      "nonEmpty": true,
+      "guard": true
+    },
+    {
+      "i": 3,
+      "text": "نگارش دیوار را بخوان و الگوی صوتی را اجرا کن",
+      "chip": true,
+      "name": "تالار سکوت",
+      "nonEmpty": true,
+      "guard": true
+    },
+    {
+      "i": 4,
+      "text": "دانش چهار مرحلهٔ پیشین را در دستگاه به کار بگیر",
+      "chip": true,
+      "name": "قلب نور",
+      "nonEmpty": true,
+      "guard": true
+    }
+  ],
+  "solve": [
+    {
+      "level": 0,
+      "missing": "missing:0,-8",
+      "state": "complete",
+      "objective": "وارد ورودی زیرزمینی شو",
+      "progress": "85.7143%",
+      "journal": 4,
+      "ended": true
+    },
+    {
+      "level": 1,
+      "state": "complete",
+      "objective": "وارد آرشیو پنهان شو",
+      "progress": "66.6667%",
+      "journal": 7,
+      "ended": true
+    },
+    {
+      "level": 2,
+      "state": "complete",
+      "objective": "با درک حقیقت، به بخش بعد برو",
+      "progress": "85.7143%",
+      "journal": 11,
+      "ended": true
+    },
+    {
+      "level": 3,
+      "state": "complete",
+      "objective": "با رمز ایمنی، به قلب نور برو",
+      "progress": "83.3333%",
+      "journal": 14,
+      "ended": true
+    },
+    {
+      "level": 4,
+      "coreEnabled": true,
+      "state": "victory",
+      "objective": "حقیقت آریانا آشکار شد",
+      "progress": "100%",
+      "journal": 16,
+      "ended": true
+    }
+  ],
+  "systems": {
+    "scanAvailable": true,
+    "scan": {
+      "addedClue": true,
+      "toast": "نورین: اسکن مجسمهٔ شرق — نشانه ثبت شد"
+    },
+    "inspect": {
+      "addedClue": true
+    },
+    "jump": {
+      "vy": 7.082700000014157,
+      "state": "jump"
+    },
+    "hints": {
+      "hints": [
+        "کتیبهها و مجسمههای سهگانه را در میدان پیدا کن.",
+        "کتیبهها ترتیب را میگویند: روشنترین، سپس شب، سپس راهنما.",
+        "صفحهٔ نخست را ☀، دوم را ☾ و سوم را ✧ تنظیم کن."
+      ],
+      "step": 2,
+      "progressive": true
+    },
+    "journal": {
+      "open": true,
+      "tabs": 5,
+      "entries": 0
+    }
+  },
+  "controls": {
+    "multiTouch": {
+      "camera": true,
+      "joy": true
+    },
+    "leftIgnored": true,
+    "pause": {
+      "state": "paused",
+      "disabled": true
+    },
+    "resume": {
+      "state": "playing",
+      "enabled": true,
+      "zero": true
+    },
+    "settings": {
+      "sens": 1.4,
+      "invert": true,
+      "scale": "1.2",
+      "alpha": "0.7",
+      "speed": 1.2
+    },
+    "jumpWhileMoving": {
+      "vy": 7.4,
+      "vx": 3
+    },
+    "tripleTouch": {
+      "yaw": -0.25,
+      "mx": 0.8773561811505508,
+      "vy": 4.050299999985844,
+      "jumpConsumed": true
+    },
+    "floatingJoy": {
+      "mode": "floating",
+      "mx": 0.9701981965508408,
+      "moved": true
+    }
+  },
+  "layout": [
+    {
+      "size": "720×360",
+      "allInside": true,
+      "joySquare": true,
+      "joyInter": false,
+      "objPause": false,
+      "scanInter": false,
+      "textFits": true,
+      "textHeight": true,
+      "pass": true
+    },
+    {
+      "size": "800×360",
+      "allInside": true,
+      "joySquare": true,
+      "joyInter": false,
+      "objPause": false,
+      "scanInter": false,
+      "textFits": true,
+      "textHeight": true,
+      "pass": true
+    },
+    {
+      "size": "854×393",
+      "allInside": true,
+      "joySquare": true,
+      "joyInter": false,
+      "objPause": false,
+      "scanInter": false,
+      "textFits": true,
+      "textHeight": true,
+      "pass": true
+    },
+    {
+      "size": "915×412",
+      "allInside": true,
+      "joySquare": true,
+      "joyInter": false,
+      "objPause": false,
+      "scanInter": false,
+      "textFits": true,
+      "textHeight": true,
+      "pass": true
+    },
+    {
+      "size": "960×440",
+      "allInside": true,
+      "joySquare": true,
+      "joyInter": false,
+      "objPause": false,
+      "scanInter": false,
+      "textFits": true,
+      "textHeight": true,
+      "pass": true
+    },
+    {
+      "size": "1280×720",
+      "allInside": true,
+      "joySquare": true,
+      "joyInter": false,
+      "objPause": false,
+      "scanInter": false,
+      "textFits": true,
+      "textHeight": true,
+      "pass": true
+    }
+  ],
+  "menu": [
+    {
+      "size": "720×360",
+      "noScroll": true,
+      "inView": true,
+      "minTouch": 26.595001220703125,
+      "pass": true
+    },
+    {
+      "size": "800×360",
+      "noScroll": true,
+      "inView": true,
+      "minTouch": 26.607505798339844,
+      "pass": true
+    },
+    {
+      "size": "854×393",
+      "noScroll": true,
+      "inView": true,
+      "minTouch": 26.607467651367188,
+      "pass": true
+    },
+    {
+      "size": "915×412",
+      "noScroll": true,
+      "inView": true,
+      "minTouch": 26.607376098632812,
+      "pass": true
+    },
+    {
+      "size": "960×440",
+      "noScroll": true,
+      "inView": true,
+      "minTouch": 39.35670471191406,
+      "pass": true
+    },
+    {
+      "size": "1280×720",
+      "noScroll": true,
+      "inView": true,
+      "minTouch": 48.853759765625,
+      "pass": true
+    }
+  ],
+  "journalUI": {
+    "tabs": [
+      {
+        "t": 0,
+        "tabs": 5,
+        "active": "نقشه",
+        "content": 278,
+        "overflow": false
+      },
+      {
+        "t": 1,
+        "tabs": 5,
+        "active": "سرنخها",
+        "content": 89,
+        "overflow": false
+      },
+      {
+        "t": 2,
+        "tabs": 5,
+        "active": "اسناد",
+        "content": 35,
+        "overflow": false
+      },
+      {
+        "t": 3,
+        "tabs": 5,
+        "active": "پروندهٔ معما",
+        "content": 159,
+        "overflow": false
+      },
+      {
+        "t": 4,
+        "tabs": 5,
+        "active": "داستان",
+        "content": 1322,
+        "overflow": false
+      }
+    ],
+    "fiveTabs": true,
+    "allHaveContent": true,
+    "noOverflow": true
+  },
+  "font": {
+    "check": true,
+    "family": true,
+    "loaded": 3
+  },
+  "save": {
+    "unlocked": 2,
+    "completed": [
+      0,
+      1
+    ],
+    "journal": true,
+    "oldKept": true,
+    "settings": {
+      "music": 55,
+      "sfx": 80,
+      "sens": 100,
+      "quality": "high",
+      "invertY": false,
+      "ctrlSize": 100,
+      "ctrlAlpha": 85,
+      "speed": 100,
+      "joystick": "fixed",
+      "ctrlOffset": 0
+    }
+  },
+  "offline": {
+    "count": 0,
+    "sample": []
+  }
+}
