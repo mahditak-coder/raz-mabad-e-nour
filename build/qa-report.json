@@ -1,0 +1,138 @@
+{
+  "started": "2026-12-04T05:06:33.503Z",
+  "consoleErrors": [],
+  "exceptions": [],
+  "levels": [
+    {
+      "index": 0,
+      "name": "ورودی معبد",
+      "state": "playing",
+      "interact": 4,
+      "regions": 1,
+      "walls": 4,
+      "triangles": 11276,
+      "calls": 122,
+      "objective": "—"
+    },
+    {
+      "index": 1,
+      "name": "تالار آینهها",
+      "state": "playing",
+      "interact": 2,
+      "regions": 1,
+      "walls": 4,
+      "triangles": 11276,
+      "calls": 122,
+      "objective": "—"
+    },
+    {
+      "index": 2,
+      "name": "پل معلق",
+      "state": "playing",
+      "interact": 1,
+      "regions": 5,
+      "walls": 2,
+      "triangles": 11276,
+      "calls": 122,
+      "objective": "—"
+    },
+    {
+      "index": 3,
+      "name": "تالار انرژی",
+      "state": "playing",
+      "interact": 5,
+      "regions": 1,
+      "walls": 4,
+      "triangles": 11276,
+      "calls": 122,
+      "objective": "—"
+    },
+    {
+      "index": 4,
+      "name": "قلب معبد",
+      "state": "playing",
+      "interact": 9,
+      "regions": 1,
+      "walls": 0,
+      "triangles": 11276,
+      "calls": 122,
+      "objective": "—"
+    }
+  ],
+  "solve": [
+    {
+      "level": 0,
+      "state": "complete",
+      "objective": "از دروازهٔ گشوده عبور کنید",
+      "progressBar": "100%",
+      "ended": true,
+      "endingText": "—"
+    },
+    {
+      "level": 1,
+      "state": "complete",
+      "objective": "از دروازهٔ تالار آینهها عبور کنید",
+      "progressBar": "66.6667%",
+      "ended": true,
+      "endingText": "—"
+    },
+    {
+      "level": 2,
+      "state": "complete",
+      "objective": "—",
+      "progressBar": "0%",
+      "ended": true,
+      "endingText": "—"
+    },
+    {
+      "level": 3,
+      "state": "complete",
+      "objective": "وارد دروازهٔ رآکتور شوید",
+      "progressBar": "83.3333%",
+      "ended": true,
+      "endingText": "—"
+    },
+    {
+      "level": 4,
+      "state": "victory",
+      "objective": "معبد بیدار شد — به سوی نور نهایی بروید",
+      "progressBar": "85.7143%",
+      "ended": true,
+      "endingText": "سه مهر در محراب به هم رسیدند. بلور خورشید بالا رفت و تالار پر از نور شد. معبد دوباره زنده است."
+    }
+  ],
+  "input": {
+    "joyRect": {
+      "x": 16,
+      "y": 487,
+      "w": 132,
+      "h": 132
+    },
+    "before": {
+      "yaw": 0,
+      "mx": 0
+    },
+    "during": {
+      "yaw": -0.5,
+      "mx": 0.8467023172905526
+    },
+    "cameraChanged": true,
+    "joystickChanged": true
+  },
+  "checks": {
+    "ready": true,
+    "state": "menu",
+    "canvas": {
+      "w": 1280,
+      "h": 633
+    },
+    "webgl": {
+      "version": null,
+      "lost": true,
+      "calls": 122,
+      "triangles": 11276,
+      "error": 37442
+    }
+  },
+  "finished": "2026-12-04T05:06:54.206Z"
+}

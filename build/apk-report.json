@@ -1,0 +1,356 @@
+{
+  "ok": true,
+  "engine": "web-view-apk",
+  "orientation": "landscape",
+  "stages": [
+    {
+      "stage": "environment",
+      "ok": true,
+      "notes": [
+        "zipalign موجود نیست — تراز با ziputil داخلی انجام میشود",
+        "AndroidX در محیط موجود نیست؛ WebView بومی و shouldInterceptRequest使用"
+      ]
+    }
+  ],
+  "build": {
+    "run_id": "eng-e157a64bca17",
+    "git_sha": "7492eb6e2cd0b740f2cd517107f460266075f054",
+    "generated_at": "2026-12-04T08:37:02",
+    "ok": true,
+    "project": "راز معبد نور APK",
+    "source_project": "راز معبد نور",
+    "product_type": "game3d-web",
+    "engine": "web-view-apk",
+    "package": "com.aifactory.test.templelight",
+    "artifacts": {
+      "apk": {
+        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/app-unsigned.apk",
+        "label": "APK بدون امضا",
+        "size": 2271233,
+        "sha256": "c0e4d08a93ba7f0c2986ca8d86f171caa6bbba96508c2fe6757563a4ede6d5ab"
+      },
+      "release.json": {
+        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/release.json",
+        "label": "release.json",
+        "size": 878,
+        "sha256": "a08c678908b6e725af7cb08bee61d5e66ac71dfb9317eade1618a081376bcbdd"
+      },
+      "MANIFEST.sha256": {
+        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/MANIFEST.sha256",
+        "label": "MANIFEST.sha256",
+        "size": 162,
+        "sha256": "2d6757b3fca334d3dc4051bb51fa781d352d738b43df480f2c0b457d78981b8b"
+      }
+    },
+    "steps": [],
+    "prepared": {
+      "source": "راز معبد نور",
+      "files": 17,
+      "package": "com.aifactory.test.templelight",
+      "rel_paths": [
+        "README.md",
+        "app.js",
+        "assets/models/box.glb",
+        "index.html",
+        "js/audio.js",
+        "js/engine.js",
+        "js/levels.js",
+        "js/levels2.js",
+        "js/main.js",
+        "js/ui.js",
+        "meta.json",
+        "opencode.json",
+        "styles.css",
+        "vendor/three/GLTFLoader.js",
+        "vendor/three/three.core.js",
+        "vendor/three/three.module.js",
+        "vendor/three/utils/BufferGeometryUtils.js"
+      ]
+    },
+    "unsigned": {
+      "ok": true,
+      "project": "راز معبد نور APK",
+      "package": "com.aifactory.test.templelight",
+      "kind": "apk",
+      "version_name": "1.0.0",
+      "version_code": 10000,
+      "sign_requested": false,
+      "sign_verified": null,
+      "artifacts": {
+        "apk": {
+          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/app-unsigned.apk",
+          "label": "APK بدون امضا",
+          "size": 2271233,
+          "sha256": "c0e4d08a93ba7f0c2986ca8d86f171caa6bbba96508c2fe6757563a4ede6d5ab"
+        },
+        "release.json": {
+          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/release.json",
+          "label": "release.json",
+          "size": 878,
+          "sha256": "a08c678908b6e725af7cb08bee61d5e66ac71dfb9317eade1618a081376bcbdd"
+        },
+        "MANIFEST.sha256": {
+          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/MANIFEST.sha256",
+          "label": "MANIFEST.sha256",
+          "size": 162,
+          "sha256": "2d6757b3fca334d3dc4051bb51fa781d352d738b43df480f2c0b457d78981b8b"
+        }
+      },
+      "steps": [
+        {
+          "step": "prepare",
+          "message": "copied 17 web asset(s) into Android wrapper",
+          "status": "ok",
+          "at": "2026-12-04T08:37:03"
+        },
+        {
+          "step": "aapt2 compile res/values/strings.xml",
+          "message": "ok",
+          "status": "ok",
+          "at": "2026-12-04T08:37:03"
+        },
+        {
+          "step": "aapt2 link",
+          "message": "ok",
+          "status": "ok",
+          "at": "2026-12-04T08:37:04"
+        },
+        {
+          "step": "javac",
+          "message": "ok",
+          "status": "ok",
+          "at": "2026-12-04T08:37:07"
+        },
+        {
+          "step": "d8",
+          "message": "ok",
+          "status": "ok",
+          "at": "2026-12-04T08:37:09"
+        },
+        {
+          "step": "assets",
+          "message": "true packaged 17 asset file(s) — real APK content",
+          "status": "ok",
+          "at": "2026-12-04T08:37:09"
+        },
+        {
+          "step": "aapt2 dump badging",
+          "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
+          "status": "ok",
+          "at": "2026-12-04T08:37:09"
+        },
+        {
+          "step": "پایان",
+          "message": "ساخت موفق در 6.5 ثانیه",
+          "status": "ok",
+          "at": "2026-12-04T08:37:10"
+        },
+        {
+          "step": "apksigner sign",
+          "message": "ok",
+          "status": "ok",
+          "at": "2026-12-04T08:37:11"
+        },
+        {
+          "step": "apksigner verify",
+          "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+          "status": "ok",
+          "at": "2026-12-04T08:37:12"
+        },
+        {
+          "step": "aapt2 dump badging",
+          "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
+          "status": "ok",
+          "at": "2026-12-04T08:37:12"
+        },
+        {
+          "step": "پایان امضا",
+          "message": "APK امضا و بستهٔ تحویل AF-12 به‌روز شد",
+          "status": "ok",
+          "at": "2026-12-04T08:37:12"
+        },
+        {
+          "step": "apk",
+          "message": "signed APK 4b92b8d316f97b65",
+          "status": "ok",
+          "at": "2026-12-04T08:37:12"
+        },
+        {
+          "step": "apksigner verify",
+          "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+          "status": "ok",
+          "at": "2026-12-04T08:37:13"
+        },
+        {
+          "step": "aapt2 dump badging",
+          "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
+          "status": "ok",
+          "at": "2026-12-04T08:37:13"
+        },
+        {
+          "step": "runtime",
+          "message": "device runtime NOT TESTED",
+          "status": "not-tested",
+          "at": "2026-12-04T08:37:13"
+        }
+      ],
+      "duration_s": 6.5,
+      "mode": "minimal",
+      "output_dir": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000"
+    },
+    "signed": true,
+    "apk": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/app-release.apk",
+    "sha256": "4b92b8d316f97b65254f9e8e65a21e7aca582d57a3ce992df026836bb75e24f9",
+    "badging": {
+      "package": "com.aifactory.test.templelight",
+      "version_code": 10000,
+      "version_name": "1.0.0",
+      "target_sdk": 35
+    },
+    "output_dir": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000",
+    "duration_s": 9.6
+  },
+  "verification": {
+    "ok": true,
+    "problems": [],
+    "info": {
+      "signed": true,
+      "badging": {
+        "package": "com.aifactory.test.templelight",
+        "version_code": 10000,
+        "version_name": "1.0.0",
+        "target_sdk": 35
+      },
+      "apk_entries": 23
+    }
+  },
+  "runtime": {
+    "ok": true,
+    "status": "NOT TESTED",
+    "checks": {
+      "apk_exists": true,
+      "sha256_len": true,
+      "apksigner_verify": true,
+      "badging": true,
+      "classes_dex": true,
+      "local_assets": true,
+      "device_attached": false
+    },
+    "statuses": {
+      "DEVICE_CONNECTED": "NOT TESTED",
+      "APK_INSTALLED": "NOT TESTED",
+      "ACTIVITY_LAUNCHED": "NOT TESTED",
+      "WEBVIEW_PAGE_LOADED": "NOT TESTED",
+      "JS_EXECUTED": "NOT TESTED",
+      "INTERACTION_VERIFIED": "NOT TESTED"
+    },
+    "reason": "no-adb-device-connected"
+  },
+  "apk": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/راز معبد نور APK/1.0.0-vc10000/app-release.apk",
+  "sha256": "4b92b8d316f97b65254f9e8e65a21e7aca582d57a3ce992df026836bb75e24f9",
+  "package": "com.aifactory.test.templelight",
+  "badging": {
+    "package": "com.aifactory.test.templelight",
+    "version_code": 10000,
+    "version_name": "1.0.0",
+    "target_sdk": 35
+  },
+  "steps": [
+    {
+      "step": "prepare",
+      "message": "copied 17 web asset(s) into Android wrapper",
+      "status": "ok",
+      "at": "2026-12-04T08:37:03"
+    },
+    {
+      "step": "aapt2 compile res/values/strings.xml",
+      "message": "ok",
+      "status": "ok",
+      "at": "2026-12-04T08:37:03"
+    },
+    {
+      "step": "aapt2 link",
+      "message": "ok",
+      "status": "ok",
+      "at": "2026-12-04T08:37:04"
+    },
+    {
+      "step": "javac",
+      "message": "ok",
+      "status": "ok",
+      "at": "2026-12-04T08:37:07"
+    },
+    {
+      "step": "d8",
+      "message": "ok",
+      "status": "ok",
+      "at": "2026-12-04T08:37:09"
+    },
+    {
+      "step": "assets",
+      "message": "true packaged 17 asset file(s) — real APK content",
+      "status": "ok",
+      "at": "2026-12-04T08:37:09"
+    },
+    {
+      "step": "aapt2 dump badging",
+      "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
+      "status": "ok",
+      "at": "2026-12-04T08:37:09"
+    },
+    {
+      "step": "پایان",
+      "message": "ساخت موفق در 6.5 ثانیه",
+      "status": "ok",
+      "at": "2026-12-04T08:37:10"
+    },
+    {
+      "step": "apksigner sign",
+      "message": "ok",
+      "status": "ok",
+      "at": "2026-12-04T08:37:11"
+    },
+    {
+      "step": "apksigner verify",
+      "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+      "status": "ok",
+      "at": "2026-12-04T08:37:12"
+    },
+    {
+      "step": "aapt2 dump badging",
+      "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
+      "status": "ok",
+      "at": "2026-12-04T08:37:12"
+    },
+    {
+      "step": "پایان امضا",
+      "message": "APK امضا و بستهٔ تحویل AF-12 به‌روز شد",
+      "status": "ok",
+      "at": "2026-12-04T08:37:12"
+    },
+    {
+      "step": "apk",
+      "message": "signed APK 4b92b8d316f97b65",
+      "status": "ok",
+      "at": "2026-12-04T08:37:12"
+    },
+    {
+      "step": "apksigner verify",
+      "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+      "status": "ok",
+      "at": "2026-12-04T08:37:13"
+    },
+    {
+      "step": "aapt2 dump badging",
+      "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
+      "status": "ok",
+      "at": "2026-12-04T08:37:13"
+    },
+    {
+      "step": "runtime",
+      "message": "device runtime NOT TESTED",
+      "status": "not-tested",
+      "at": "2026-12-04T08:37:13"
+    }
+  ]
+}
