@@ -4,6 +4,7 @@ build/*.log
 build/*.pid
 build/chrome-*/
 build/chrome-profile*/
+build/backup-*/
 *.apk
 *.aab
 *.idsig
