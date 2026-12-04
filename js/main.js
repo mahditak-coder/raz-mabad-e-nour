@@ -1,6 +1,7 @@
 // راز معبد نور — هماهنگکنندهٔ بازی
 import * as THREE from '../vendor/three/three.module.js';
-import { Stage, Input, createPlayer, rng } from './engine.js';
+import { Stage, Input, rng } from './engine.js';
+import { createExplorer as createPlayer, createCompanion } from './characters.js';
 import { Audio } from './audio.js';
 import { UI, loadSave, persist, fa, DEFAULT_OBJECTIVES, LEVEL_INFO } from './ui.js';
 import { level1, level2, level3 } from './levels.js';
@@ -25,6 +26,8 @@ class Game {
       this.save.settings.sens / 100);
     this.audio = new Audio(this.save.settings);
     this.player = createPlayer(); this.stage.scene.add(this.player);
+    this.companion = createCompanion(); this.stage.scene.add(this.companion);
+    this.companion.snapTo(new THREE.Vector3(-1, 2.6, 9.5));
     this.vel = new THREE.Vector3(); this.grounded = false;
     this.items = []; this.level = null; this.index = 0; this.state = 'loading';
     this.focus = new THREE.Mesh(new THREE.TorusGeometry(.62, .055, 8, 28),
@@ -63,6 +66,7 @@ class Game {
       play: name => g.audio.play(name),
       addItem: (id, name) => { if (!g.items.includes(id)) g.items.push(id); g.ui.inventory(g.items); },
       complete: () => g.complete(),
+      celebrate: () => { if (g.player) g.player.celebrate(); if (g.companion) g.companion.react('success'); },
       hurt: pos => g.hurt(pos),
       ending: text => { g.endingText = text; g.ui.toast('معبد بیدار میشود…'); },
       victory: () => g.victory()
@@ -78,6 +82,7 @@ class Game {
     this.level = BUILDERS[0](this.ctx);
     this.stage.scene.add(this.level.root);
     this.player.position.set(0, 0, 9);
+    this.companion.snapTo(new THREE.Vector3(-1, 2.6, 9.55));
     this.stage.follow(this.player, { yaw: 0, pitch: .3 }, .6);
   }
   loadLevel(i) {
@@ -92,6 +97,8 @@ class Game {
     this.level = BUILDERS[i](this.ctx);
     this.stage.scene.add(this.level.root);
     this.player.position.copy(this.level.spawn);
+    this.companion.snapTo(new THREE.Vector3(this.level.spawn.x - 1, this.level.spawn.y + 2.6,
+      this.level.spawn.z + .55));
     this.player.rotation.y = 0; this.vel.set(0, 0, 0); this.grounded = false;
     this.items = []; this.ui.inventory([]);
     this.input.reset(); this.input.enabled = true;
@@ -111,6 +118,7 @@ class Game {
     const msg = hints[Math.min(hints.length - 1, p)] || hints[0];
     this.ui.toast(msg);
     this.audio.play('pick');
+    this.player.setState('inspect');
     if (this.companion) {
       const a = this.nearest();
       this.companion.react('hint');
@@ -185,7 +193,7 @@ class Game {
   }
   interact() {
     const a = this.nearest();
-    if (a) { a.fn(); this.input.tap = null; }
+    if (a) { this.player.setState('interact'); a.fn(); this.input.tap = null; }
   }
   nearest() {
     if (!this.level) return null;
@@ -247,7 +255,11 @@ class Game {
       p.y += this.vel.y * dt;
     }
     if (p.y < -12) this.hurt(this.level.spawn);
-    this.player.animate(dt, Math.hypot(this.vel.x, this.vel.z));
+    const spd = Math.hypot(this.vel.x, this.vel.z);
+    if (this.player.userData.state === 'idle' || this.player.userData.state === 'walk' ||
+        this.player.userData.state === 'run')
+      this.player.setState(spd > 3.6 ? 'run' : spd > .35 ? 'walk' : 'idle');
+    this.player.animate(dt, spd);
     this._stepT += dt;
     if (this.grounded && Math.hypot(this.vel.x, this.vel.z) > 2 && this._stepT > .42) {
       this._stepT = 0; this.audio.play('step');
@@ -296,6 +308,7 @@ class Game {
       this.input.yaw += dt * .08;
       this.stage.follow(this.player, this.input, dt, 10);
     }
+    this.companion.update(dt, this.t, this.player.position);
     this.stage.render();
   }
   _clockDelta() {

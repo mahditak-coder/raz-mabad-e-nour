@@ -263,42 +263,6 @@ export function water(parent, w, d, color = 0x0c4a58) {
   return msh;
 }
 
-/* -------------------- شخصیت بازیکن -------------------- */
-export function createPlayer() {
-  const g = new THREE.Group();
-  const cloth = new THREE.MeshStandardMaterial({ color: 0x26303f, roughness: .86 });
-  const trim = new THREE.MeshStandardMaterial({ color: 0xc9a15a, roughness: .4, metalness: .6 });
-  const skin = new THREE.MeshStandardMaterial({ color: 0xc79b74, roughness: .8 });
-  const cloak = mesh(g, new THREE.CylinderGeometry(.42, .62, 1.35, 12), cloth, 0, 1.05, 0);
-  const torso = mesh(g, new THREE.CapsuleGeometry(.34, .5, 4, 10), cloth, 0, 1.55, 0);
-  const head = mesh(g, new THREE.SphereGeometry(.27, 14, 12), skin, 0, 2.12, 0);
-  const hood = mesh(g, new THREE.ConeGeometry(.36, .5, 12), cloth, 0, 2.34, 0);
-  const band = mesh(g, new THREE.TorusGeometry(.3, .045, 6, 16), trim, 0, 2.02, 0);
-  band.rotation.x = Math.PI / 2;
-  const sash = mesh(g, new THREE.BoxGeometry(.7, .12, .72), trim, 0, 1.25, 0);
-  const legL = mesh(g, new THREE.CapsuleGeometry(.13, .5, 4, 8), cloth, -.2, .48, 0);
-  const legR = mesh(g, new THREE.CapsuleGeometry(.13, .5, 4, 8), cloth, .2, .48, 0);
-  const armL = mesh(g, new THREE.CapsuleGeometry(.11, .45, 4, 8), cloth, -.44, 1.5, 0);
-  const armR = mesh(g, new THREE.CapsuleGeometry(.11, .45, 4, 8), cloth, .44, 1.5, 0);
-  const lantern = new THREE.Group(); lantern.position.set(.52, 1.22, .1); g.add(lantern);
-  box(lantern, .28, .36, .28, trim, 0, 0, 0);
-  const lamp = mesh(lantern, new THREE.SphereGeometry(.13, 10, 8),
-    new THREE.MeshBasicMaterial({ color: 0xffd88a }), 0, 0, 0);
-  const lampLight = new THREE.PointLight(0xffc26b, 2.2, 9, 2);
-  lampLight.position.y = .1; lantern.add(lampLight);
-  g.userData = { legL, legR, armL, armR, lantern, lamp, lampLight, phase: 0 };
-  g.animate = (dt, speed) => {
-    const u = g.userData; u.phase += dt * (2 + speed * 3.2);
-    const a = Math.sin(u.phase) * Math.min(speed / 4, 1) * .55;
-    u.legL.rotation.x = a; u.legR.rotation.x = -a;
-    u.armL.rotation.x = -a * .7; u.armR.rotation.x = a * .55;
-    u.lantern.rotation.z = Math.sin(u.phase * .5) * .12;
-    cloak.rotation.z = Math.sin(u.phase) * .025;
-  };
-  g.setLamp = (v) => { const u = g.userData; u.lamp.visible = v; u.lampLight.intensity = v ? 2.2 : 0; };
-  return g;
-}
-
 /* -------------------- وروردی لمسی -------------------- */
 export class Input {
   constructor(canvas, joyZone, joyKnob, sensitivity) {
