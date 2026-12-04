@@ -271,6 +271,8 @@ export class Input {
     this.move = { x: 0, y: 0 }; this.yaw = 0; this.pitch = .34;
     this.tap = null; this.keys = {}; this.joyId = null; this.camId = null;
     this._down = null;
+    this.actions = { jump: false, interact: false, inspect: false, scan: false };
+    this.invertY = false; this.speedScale = 1;
     const stage = (el, handler) => {
       el.addEventListener('pointerdown', (e) => { e.preventDefault(); handler('down', e); }, { passive: false });
       el.addEventListener('pointermove', (e) => { e.preventDefault(); handler('move', e); }, { passive: false });
@@ -309,7 +311,7 @@ export class Input {
         this._down.dx += Math.abs(dx); this._down.dy += Math.abs(dy);
         if (this.camId === e.pointerId) {
           this.yaw -= dx * .005 * this.sens;
-          this.pitch = THREE.MathUtils.clamp(this.pitch + dy * .003 * this.sens, .08, 1.05);
+          this.pitch = THREE.MathUtils.clamp(this.pitch + dy * .003 * this.sens * (this.invertY ? -1 : 1), .08, 1.05);
         }
         this._down.x = e.clientX; this._down.y = e.clientY;
       } else if (t === 'up') {
@@ -320,6 +322,10 @@ export class Input {
     });
     window.addEventListener('keydown', e => {
       this.keys[e.code] = true;
+      if (e.code === 'Space') this.actions.jump = true;
+      if (e.code === 'KeyE') this.actions.interact = true;
+      if (e.code === 'KeyF') this.actions.inspect = true;
+      if (e.code === 'KeyR') this.actions.scan = true;
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     });
     window.addEventListener('keyup', e => { this.keys[e.code] = false; });
@@ -331,6 +337,13 @@ export class Input {
   reset() {
     this.resetJoy(); this.joyId = null; this.camId = null;
     this._down = null; this.tap = null; this.keys = {};
+    for (const k in this.actions) this.actions[k] = false;
+  }
+  trigger(name) { if (this.enabled && name in this.actions) this.actions[name] = true; }
+  take(name) { const v = this.actions[name]; this.actions[name] = false; return v; }
+  setControlStyle(size, opacity) {
+    document.documentElement.style.setProperty('--ctrl-scale', String(size / 100));
+    document.documentElement.style.setProperty('--ctrl-alpha', String(opacity / 100));
   }
   axis() {
     if (!this.enabled) return { x: 0, y: 0 };

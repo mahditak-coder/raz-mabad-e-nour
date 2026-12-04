@@ -79,5 +79,7 @@ export class Audio {
     else if (name === 'hurt') { this.tone(110, .4, 'triangle', .45, -70); this.noiseBurst(.3, .3, 260); }
     else if (name === 'victory') { [392, 523, 659, 784, 1047].forEach((f, i) => this.tone(f, 1.1, 'sine', .34, 0, i * .13)); }
     else if (name === 'step') this.tone(90, .07, 'sine', .12);
+    else if (name === 'jump') { this.tone(260, .18, 'sine', .22, 220); }
+    else if (name === 'scan') { this.tone(880, .3, 'sine', .25, 440); this.tone(1320, .4, 'sine', .15, 0, .08); }
   }
 }

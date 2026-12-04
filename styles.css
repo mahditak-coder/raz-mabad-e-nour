@@ -212,3 +212,37 @@ h2{margin:0 0 10px;font-size:clamp(21px,4.5vw,30px);font-weight:600;color:var(--
   #interact-label{max-width:26vw}
   .panel{padding:20px 18px}
 }
+
+/* ---------- 1.0.2: منو، دفترچه و اکشنها ---------- */
+:root{--ctrl-scale:1;--ctrl-alpha:1}
+.subtitle2{margin:-12px 0 14px;color:var(--gold);font-size:clamp(12px,2.4vw,16px);letter-spacing:1px}
+.story-text{font-size:clamp(12px,2.2vw,15px);line-height:2;color:#ded2ba;text-align:right;margin:10px 0}
+.journal-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.journal-tab{padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
+.journal-tab.active{color:#14130e;background:var(--gold);border-color:var(--gold)}
+.journal-body{max-height:46vh;overflow-y:auto;text-align:right;padding:4px 2px}
+.journal-entry{padding:10px 12px;margin-bottom:8px;border-right:3px solid var(--gold-dim);
+  border-radius:0 10px 10px 0;background:rgba(232,195,122,.06)}
+.journal-entry h4{margin:0 0 4px;color:var(--gold);font-size:13px}
+.journal-entry p{margin:0;font-size:12px;line-height:1.9;color:#d8cdb8}
+.journal-empty{color:var(--muted);font-size:13px;line-height:1.9;padding:18px 4px}
+.action-stack{position:absolute;z-index:3;pointer-events:auto;
+  right:max(10px,env(safe-area-inset-right));
+  bottom:calc(max(10px,env(safe-area-inset-bottom)) + clamp(56px,10vh,78px));
+  display:flex;flex-direction:column;gap:6px;align-items:center}
+.action-btn{width:clamp(40px,6.8vh,54px);height:clamp(40px,6.8vh,54px);padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+  font:inherit;font-size:clamp(17px,3vh,22px);color:var(--gold);cursor:pointer;
+  border:1px solid rgba(232,195,122,.35);border-radius:50%;
+  background:rgba(8,12,18,.66);backdrop-filter:blur(3px)}
+.action-btn small{font-size:clamp(8px,1.3vh,10px);color:#d8cbb0;margin-top:2px}
+.action-btn.scan{display:none;color:#112;background:linear-gradient(180deg,#9ff0e2,#59b9ad);
+  border-color:#bff9ed;box-shadow:0 0 16px rgba(130,231,216,.3)}
+.action-btn.scan.available{display:flex}
+.action-btn:active{transform:scale(.94);border-color:var(--gold)}
+.hud-btn,.action-btn,.joy-zone,.interact-btn{transform:scale(var(--ctrl-scale));opacity:var(--ctrl-alpha)}
+@media (max-height:420px){
+  .action-btn{width:40px;height:40px;font-size:16px}
+  .action-stack{gap:4px;bottom:calc(8px + 52px)}
+}

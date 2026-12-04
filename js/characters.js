@@ -120,6 +120,16 @@ export function createExplorer() {
     }
     root.position.y += (0 - root.position.y) * Math.min(1, dt * 8);
     const walk = Math.min(speed / 4.5, 1);
+    if (u.state === 'jump' || u.state === 'fall' || u.state === 'land') {
+      const j = u.state === 'jump' ? 1 : u.state === 'fall' ? -.6 : .3;
+      u.arms[0].rotation.x += (-1.1 * j - u.arms[0].rotation.x) * Math.min(1, dt * 8);
+      u.arms[1].rotation.x += (-1.3 * j - u.arms[1].rotation.x) * Math.min(1, dt * 8);
+      u.legs[0].rotation.x += (.5 * j - u.legs[0].rotation.x) * Math.min(1, dt * 8);
+      u.legs[1].rotation.x += (-.35 * j - u.legs[1].rotation.x) * Math.min(1, dt * 8);
+      root.position.y += ((u.state === 'land' ? -.12 : 0) - root.position.y) * Math.min(1, dt * 9);
+      if (u.state === 'land' && u.stateT > .35) g.setState('idle');
+      return;
+    }
     if (u.state === 'inspect' || u.state === 'interact') {
       const target = u.state === 'inspect' ? -1.15 : -1.45;
       u.arms[1].rotation.x += (target - u.arms[1].rotation.x) * Math.min(1, dt * 7);

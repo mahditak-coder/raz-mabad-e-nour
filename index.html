@@ -28,11 +28,15 @@
       <div class="emblem" aria-hidden="true">☀</div>
       <h1 class="title">راز معبد نور</h1>
       <p class="subtitle">پنج آزمون در دل معبد فراموششده</p>
+      <p class="subtitle2">راز تمدن آریانا</p>
       <div class="menu-actions">
-        <button id="btn-start" class="btn btn-primary">آغاز ماجرا</button>
+        <button id="btn-continue" class="btn btn-primary">ادامهٔ بازی</button>
+        <button id="btn-new" class="btn">بازی جدید</button>
         <button id="btn-levels" class="btn">انتخاب مرحله</button>
+        <button id="btn-journal-menu" class="btn">دفترچهٔ کاوشگر</button>
         <button id="btn-guide" class="btn">راهنما</button>
         <button id="btn-settings" class="btn">تنظیمات</button>
+        <button id="btn-about" class="btn">دربارهٔ بازی</button>
       </div>
       <p id="menu-progress" class="hint"></p>
       <p class="version">نسخهٔ ۱٫۰٫۰ — ساختهشده با موتور سهبعدی Factory</p>
@@ -55,6 +59,10 @@
       <label class="row"><span>موسیقی محیط</span><input id="set-music" type="range" min="0" max="100" value="55"><b id="val-music">۵۵</b></label>
       <label class="row"><span>جلوههای صوتی</span><input id="set-sfx" type="range" min="0" max="100" value="80"><b id="val-sfx">۸۰</b></label>
       <label class="row"><span>حساسیت دوربین</span><input id="set-sens" type="range" min="40" max="160" value="100"><b id="val-sens">۱۰۰</b></label>
+      <label class="row"><span>وارونگی عمودی دوربین</span><select id="set-invert"><option value="0">خاموش</option><option value="1">روشن</option></select></label>
+      <label class="row"><span>اندازهٔ کنترلها</span><input id="set-ctrl-size" type="range" min="80" max="130" value="100"><b id="val-ctrl-size">۱۰۰</b></label>
+      <label class="row"><span>شفافیت کنترلها</span><input id="set-ctrl-alpha" type="range" min="40" max="100" value="85"><b id="val-ctrl-alpha">۸۵</b></label>
+      <label class="row"><span>سرعت حرکت</span><input id="set-speed" type="range" min="70" max="130" value="100"><b id="val-speed">۱۰۰</b></label>
       <label class="row"><span>کیفیت گرافیک</span>
         <select id="set-quality">
           <option value="high">بالا</option>
@@ -84,12 +92,43 @@
     </div>
   </section>
 
+  <!-- دفترچهٔ کاوشگر -->
+  <section id="journal" class="screen">
+    <div class="panel wide">
+      <header class="panel-head"><h2>دفترچهٔ کاوشگر</h2><button class="icon-btn back" data-back="menu">✕</button></header>
+      <div id="journal-tabs" class="journal-tabs"></div>
+      <div id="journal-body" class="journal-body"></div>
+      <div class="panel-actions"><button class="btn back" data-back="menu">بازگشت</button></div>
+    </div>
+  </section>
+
+  <!-- درباره -->
+  <section id="about" class="screen">
+    <div class="panel">
+      <h2>راز تمدن آریانا</h2>
+      <p class="story-text">تمدنی باستانی دستگاه «قلب نور» را ساخت تا نور، آب و انرژی شهر را اداره کند. وقتی معلوم شد دستگاه ناایمن است، سازندگان آن را خاموش و دانش راهاندازی ایمن آن را در پنج مکان پنهان کردند. کاوشگری جوان با همراه شناورش نورین، باید حقیقت را کشف کند.</p>
+      <p class="hint">بازی بدون مبارزه، بر پایهٔ مشاهده، استدلال و مهندسی ساخته شده است.</p>
+      <div class="panel-actions"><button class="btn back" data-back="menu">بازگشت</button></div>
+    </div>
+  </section>
+
+  <!-- معرفی سینمایی کوتاه -->
+  <section id="intro" class="screen modal">
+    <div class="panel narrow">
+      <div class="emblem small">☀</div>
+      <h2>شهر گمشدهٔ آریانا</h2>
+      <p class="story-text" id="intro-text">—</p>
+      <div class="menu-actions"><button id="btn-intro-go" class="btn btn-primary">آغاز اکتشاف</button></div>
+    </div>
+  </section>
+
   <!-- HUD جمعوجور و شفاف روی محیط بازی -->
   <div id="hud" class="hidden">
     <div class="hud-top">
       <div class="hud-mini-actions">
         <button id="btn-pause" class="hud-btn" aria-label="مکث" title="مکث">Ⅱ</button>
-        <button id="btn-hint" class="hud-btn" aria-label="راهنمای همراه" title="راهنمای همراه">✧</button>
+        <button id="btn-hint" class="hud-btn" aria-label="راهنمای همراه" title="راهنما">✧</button>
+        <button id="btn-journal" class="hud-btn" aria-label="دفترچه" title="دفترچه">▤</button>
       </div>
       <div class="objective-card">
         <div class="obj-head">
@@ -102,6 +141,11 @@
     </div>
     <div id="level-banner" class="level-banner"></div>
     <div id="toast" class="toast" role="status"></div>
+    <div class="action-stack" dir="rtl">
+      <button id="btn-scan" class="action-btn scan" title="اسکن نورین" aria-label="اسکن نورین">◎<small>اسکن</small></button>
+      <button id="btn-inspect" class="action-btn" title="بررسی" aria-label="بررسی">⌕<small>بررسی</small></button>
+      <button id="btn-jump" class="action-btn" title="پرش" aria-label="پرش">↑<small>پرش</small></button>
+    </div>
     <div id="interact-prompt" class="interact-prompt hidden">
       <button id="btn-interact" class="interact-btn">
         <span id="interact-label">تعامل</span><span class="interact-ico" aria-hidden="true">✦</span>
@@ -121,6 +165,7 @@
       <p class="subtitle" id="pause-level">—</p>
       <div class="menu-actions">
         <button id="btn-resume" class="btn btn-primary">ادامهٔ بازی</button>
+        <button id="btn-pause-journal" class="btn">دفترچهٔ کاوشگر</button>
         <button id="btn-pause-guide" class="btn">راهنما</button>
         <button id="btn-pause-settings" class="btn">تنظیمات</button>
         <button id="btn-quit" class="btn btn-danger">بازگشت به منو</button>
