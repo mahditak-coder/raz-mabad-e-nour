@@ -2,7 +2,7 @@
 import * as THREE from '../vendor/three/three.module.js';
 import { Stage, Input, createPlayer, rng } from './engine.js';
 import { Audio } from './audio.js';
-import { UI, loadSave, persist, fa } from './ui.js';
+import { UI, loadSave, persist, fa, DEFAULT_OBJECTIVES, LEVEL_INFO } from './ui.js';
 import { level1, level2, level3 } from './levels.js';
 import { level4, level5 } from './levels2.js';
 
@@ -15,7 +15,8 @@ class Game {
       start: () => this.start(), load: i => this.loadLevel(i), next: () => this.next(),
       replay: () => this.loadLevel(this.index), quit: () => this.quit(),
       pause: () => this.pause(), resume: () => this.resume(),
-      interact: () => this.interact(), setting: (k, v) => this.setting(k, v),
+      interact: () => this.interact(), hint: () => this.showHint(),
+      setting: (k, v) => this.setting(k, v),
       settings: () => this.save.settings, save: () => this.save, reset: () => this.reset()
     });
     this.stage = new Stage(document.getElementById('game-canvas'), this.save.settings.quality);
@@ -84,17 +85,37 @@ class Game {
     this.audio.start(); this.audio.resume();
     this.disposeLevel();
     this.index = i;
+    // پیشفرض فقط پیش از سازندهٔ مرحله — پس از آن هدف واقعی دستنخورده میماند
+    this.ui.objective(DEFAULT_OBJECTIVES[i]);
+    this.ui.levelChip(i, LEVEL_INFO[i].name);
+    this.ui.progress(0, 5);
     this.level = BUILDERS[i](this.ctx);
     this.stage.scene.add(this.level.root);
     this.player.position.copy(this.level.spawn);
     this.player.rotation.y = 0; this.vel.set(0, 0, 0); this.grounded = false;
     this.items = []; this.ui.inventory([]);
+    this.input.reset(); this.input.enabled = true;
     this.input.yaw = 0; this.input.pitch = .34;
-    this.ui.objective('—'); this.ui.progress(0, this.level.goal);
+    if (!this.ui.objectiveText() || this.ui.objectiveText() === '—')
+      this.ui.objective(DEFAULT_OBJECTIVES[i]);
+    this.ui.progress(0, this.level.goal);
     this.ui.banner(this.level.name, fa(i + 1));
     this.ui.hideModal(); this.ui.show('none'); this.ui.hud(true);
     this.focus.visible = false;
     this.state = 'playing';
+  }
+  showHint() {
+    if (this.state !== 'playing' || !this.level) return;
+    const hints = this.level.hints || DEFAULT_OBJECTIVES;
+    const p = this.level.progress || 0;
+    const msg = hints[Math.min(hints.length - 1, p)] || hints[0];
+    this.ui.toast(msg);
+    this.audio.play('pick');
+    if (this.companion) {
+      const a = this.nearest();
+      this.companion.react('hint');
+      this.companion.pointTo(a ? a.pos : new THREE.Vector3(0, 1.5, 0));
+    }
   }
   start() {
     this.audio.start(); this.audio.resume();
@@ -108,11 +129,14 @@ class Game {
     persist(this.save); this.ui.menuProgress(this.save);
     this.audio.play('victory');
     this.state = 'complete'; this.ui.hud(false);
+    this.input.enabled = false; this.input.reset();
+    if (this.companion) this.companion.react('success');
     this.ui.complete(this.index, this.index === 4);
   }
   next() { if (this.index < 4) this.loadLevel(this.index + 1); else this.quit(); }
   quit() {
     this.state = 'menu'; this.ui.hud(false); this.ui.hideModal();
+    this.input.enabled = false; this.input.reset();
     this.ui.menuProgress(this.save);
     this.disposeLevel(); this.preview();
     this.ui.show('menu');
@@ -120,11 +144,13 @@ class Game {
   pause() {
     if (this.state !== 'playing') return;
     this.state = 'paused'; this.ui.pauseLevel(this.level.name);
+    this.input.enabled = false; this.input.reset();
     this.ui.show('pause'); this.ui.hud(false);
   }
   resume() {
     if (this.state !== 'paused') return;
     this.ui.hideModal(); this.ui.hud(true); this.state = 'playing';
+    this.input.reset(); this.input.enabled = true;
   }
   hurt(pos) {
     if (this._hurtCool && this.t - this._hurtCool < 1.2) return;
@@ -138,6 +164,8 @@ class Game {
     if (!this.save.completed.includes(4)) this.save.completed.push(4);
     this.save.unlocked = 4; persist(this.save); this.ui.menuProgress(this.save);
     this.state = 'victory'; this.ui.hud(false);
+    this.input.enabled = false; this.input.reset();
+    if (this.companion) this.companion.react('success');
     this.ui.victory(this.endingText || 'نور معبد بازگشت.');
   }
   setting(k, v) {

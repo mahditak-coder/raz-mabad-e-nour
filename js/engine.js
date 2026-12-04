@@ -303,7 +303,7 @@ export function createPlayer() {
 export class Input {
   constructor(canvas, joyZone, joyKnob, sensitivity) {
     this.canvas = canvas; this.zone = joyZone; this.knob = joyKnob;
-    this.sens = sensitivity || 1;
+    this.sens = sensitivity || 1; this.enabled = true;
     this.move = { x: 0, y: 0 }; this.yaw = 0; this.pitch = .34;
     this.tap = null; this.keys = {}; this.joyId = null; this.camId = null;
     this._down = null;
@@ -313,32 +313,43 @@ export class Input {
       const up = (e) => { e.preventDefault(); handler('up', e); };
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     };
+    // جویاستیک: دایرهٔ واقعی، دسته داخل پایه، مستقل از دوربین
     stage(joyZone, (t, e) => {
+      if (!this.enabled) return;
       if (t === 'down' && this.joyId === null) this.joyId = e.pointerId;
       if (e.pointerId !== this.joyId) return;
-      if (t === 'up') { this.joyId = null; this.move.x = this.move.y = 0;
-        this.knob.style.transform = 'translate(50%,-50%)'; return; }
+      if (t === 'up') { this.resetJoy(); this.joyId = null; return; }
       const r = joyZone.getBoundingClientRect();
+      const base = joyZone.querySelector('.joy-base') || joyZone;
+      const br = base.getBoundingClientRect();
+      const max = Math.max(8, br.width / 2 - (this.knob.offsetWidth || br.width * .38) / 2 - 1);
       let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const max = r.width * .34, len = Math.hypot(dx, dy);
+      const len = Math.hypot(dx, dy);
       if (len > max) { dx = dx / len * max; dy = dy / len * max; }
       this.move.x = dx / max; this.move.y = -dy / max;
-      this.knob.style.transform = `translate(calc(50% + ${dx}px),calc(-50% + ${dy}px))`;
+      this.knob.style.transform = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
     });
+    // دوربین فقط از ناحیهٔ آزاد سمت راست صفحه؛ لمس دکمهها به Canvas نمیرسد
     stage(canvas, (t, e) => {
-      if (t === 'down' && this.camId === null) {
-        this.camId = e.pointerId; this._down = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0 };
+      if (!this.enabled) return;
+      if (t === 'down' && this.camId === null && this._down === null) {
+        this._down = { id: e.pointerId, x: e.clientX, y: e.clientY,
+          t: performance.now(), dx: 0, dy: 0,
+          cam: e.clientX >= window.innerWidth * .45 };
+        if (this._down.cam) this.camId = e.pointerId;
+        return;
       }
-      if (e.pointerId !== this.camId) return;
-      if (t === 'move' && this._down) {
+      if (!this._down || e.pointerId !== this._down.id) return;
+      if (t === 'move') {
         const dx = e.clientX - this._down.x, dy = e.clientY - this._down.y;
         this._down.dx += Math.abs(dx); this._down.dy += Math.abs(dy);
-        this.yaw -= dx * .005 * this.sens;
-        this.pitch = THREE.MathUtils.clamp(this.pitch + dy * .003 * this.sens, .08, 1.05);
+        if (this.camId === e.pointerId) {
+          this.yaw -= dx * .005 * this.sens;
+          this.pitch = THREE.MathUtils.clamp(this.pitch + dy * .003 * this.sens, .08, 1.05);
+        }
         this._down.x = e.clientX; this._down.y = e.clientY;
-      }
-      if (t === 'up') {
-        if (this._down && this._down.dx + this._down.dy < 9 &&
+      } else if (t === 'up') {
+        if (this._down.dx + this._down.dy < 9 &&
             performance.now() - this._down.t < 320) this.tap = { x: e.clientX, y: e.clientY };
         this.camId = null; this._down = null;
       }
@@ -349,7 +360,16 @@ export class Input {
     });
     window.addEventListener('keyup', e => { this.keys[e.code] = false; });
   }
+  resetJoy() {
+    this.move.x = this.move.y = 0;
+    this.knob.style.transform = 'translate(-50%,-50%)';
+  }
+  reset() {
+    this.resetJoy(); this.joyId = null; this.camId = null;
+    this._down = null; this.tap = null; this.keys = {};
+  }
   axis() {
+    if (!this.enabled) return { x: 0, y: 0 };
     let x = this.move.x, y = this.move.y;
     if (this.keys['KeyA'] || this.keys['ArrowLeft']) x -= 1;
     if (this.keys['KeyD'] || this.keys['ArrowRight']) x += 1;

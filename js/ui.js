@@ -23,9 +23,17 @@ export function persist(save) {
 export const LEVEL_INFO = [
   { name: 'ورودی معبد', desc: 'آشنایی با حرکت، دوربین و نخستین معما' },
   { name: 'تالار آینهها', desc: 'هدایت پرتوی نور با آینهها' },
-  { name: 'پل معلق', desc: 'عبور از سکوهای متحرک و تیغهها' },
-  { name: 'تالار انرژی', desc: 'فعالسازی گرهها به ترتیب درست' },
+  { name: 'پل معلق', desc: 'چرخ دندهها، سکوها و تیغهها' },
+  { name: 'تالار انرژی', desc: 'شبکهٔ گرهها و ترتیب درست' },
   { name: 'قلب معبد', desc: 'معمای پایانی و بیداری خورشید' },
+];
+// پیشفرض ایمن: هیچ مرحلهای با هدف خالی یا خط تیره آغاز نمیشود
+export const DEFAULT_OBJECTIVES = [
+  'آتشگاهها را روشن، نشانهها را تنظیم و مهر خورشید را بیابید',
+  'آینهها را بچرخانید تا نور به هر دو گیرنده برسد',
+  'چرخ دندهها را تنظیم و از پل بگذرید',
+  'گوی انرژی را بگیرید و شبکه را به ترتیب وصل کنید',
+  'سه تکهٔ نور را بیابید و محراب را بیدار کنید',
 ];
 
 export class UI {
@@ -51,6 +59,7 @@ export class UI {
     $('btn-complete-menu').onclick = () => h.quit();
     $('btn-victory-menu').onclick = () => h.quit();
     $('btn-interact').onclick = () => h.interact();
+    $('btn-hint').onclick = () => h.hint();
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.show(this.backTarget));
     $('btn-reset').onclick = () => { if (confirm('همهٔ پیشرفت پاک شود؟')) h.reset(); };
 
@@ -98,8 +107,16 @@ export class UI {
     this.$('menu-progress').textContent = n === 5 ? 'همهٔ مراحل تکمیل شد — معبد بیدار است'
       : `پیشرفت: ${fa(n)} از ${fa(5)} مرحله`;
   }
-  objective(text) { this.$('obj-text').textContent = text; }
-  progress(v, goal) { this.$('obj-bar').style.width = Math.min(100, v / goal * 100) + '%'; }
+  objective(text) {
+    if (!text || text === '—' || text === '-') return; // هدف خالی هرگز نمایش داده نشود
+    this.$('obj-text').textContent = text;
+  }
+  objectiveText() { return this.$('obj-text').textContent; }
+  levelChip(index, name) {
+    this.$('chip-num').textContent = fa(index + 1);
+    this.$('chip-name').textContent = name;
+  }
+  progress(v, goal) { this.$('obj-bar').style.width = Math.min(100, v / (goal || 1) * 100) + '%'; }
   banner(name, sub) {
     const b = this.$('level-banner');
     b.innerHTML = `مرحلهٔ ${fa(sub)}<small>${name}</small>`;
@@ -121,14 +138,11 @@ export class UI {
     const icons = { sunseal: '☀', orb: '◈', heavy: '⬢', frag1: '✦', frag2: '✦', frag3: '✦' };
     const names = { sunseal: 'مهر خورشید', orb: 'گوی انرژی', heavy: 'گوی سنگین',
       frag1: 'تکهٔ نخست', frag2: 'تکهٔ دوم', frag3: 'تکهٔ سوم' };
+    // فقط آیتمهای واقعی — هیچ خانهٔ اضافی وقتی موجودی خالی است
     items.forEach(it => {
       const d = document.createElement('div'); d.className = 'inv-slot';
       d.title = names[it] || it; d.textContent = icons[it] || '◆'; b.appendChild(d);
     });
-    if (!items.length) {
-      const d = document.createElement('div'); d.className = 'inv-slot empty';
-      d.textContent = '✧'; b.appendChild(d);
-    }
   }
   complete(index, last) {
     this.$('complete-title').textContent = last ? 'پایان ماجرا' : 'مرحله کامل شد';

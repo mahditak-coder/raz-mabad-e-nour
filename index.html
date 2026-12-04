@@ -84,23 +84,31 @@
     </div>
   </section>
 
-  <!-- HUD -->
+  <!-- HUD جمعوجور و شفاف روی محیط بازی -->
   <div id="hud" class="hidden">
     <div class="hud-top">
+      <div class="hud-mini-actions">
+        <button id="btn-pause" class="hud-btn" aria-label="مکث" title="مکث">Ⅱ</button>
+        <button id="btn-hint" class="hud-btn" aria-label="راهنمای همراه" title="راهنمای همراه">✧</button>
+      </div>
       <div class="objective-card">
-        <span class="obj-label">هدف مرحله</span>
+        <div class="obj-head">
+          <span class="level-chip"><b id="chip-num">۱</b><span id="chip-name">—</span></span>
+          <span class="obj-label">هدف</span>
+        </div>
         <span id="obj-text">—</span>
         <div class="obj-progress"><i id="obj-bar"></i></div>
       </div>
-      <div class="hud-buttons">
-        <button id="btn-pause" class="icon-btn" aria-label="مکث">Ⅱ</button>
-      </div>
     </div>
     <div id="level-banner" class="level-banner"></div>
-    <div id="toast" class="toast"></div>
-    <div id="interact-prompt" class="interact-prompt hidden"><span id="interact-label">تعامل</span><button id="btn-interact">✦</button></div>
-    <div class="hud-bottom">
-      <div id="joy-zone" class="joy-zone"><div id="joy-base" class="joy-base"><div id="joy-knob" class="joy-knob"></div></div></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="interact-prompt" class="interact-prompt hidden">
+      <button id="btn-interact" class="interact-btn">
+        <span id="interact-label">تعامل</span><span class="interact-ico" aria-hidden="true">✦</span>
+      </button>
+    </div>
+    <div class="hud-bottom" dir="ltr">
+      <div id="joy-zone" class="joy-zone"><div class="joy-base"><div id="joy-knob" class="joy-knob"></div></div></div>
       <div id="inv-bar" class="inv-bar"></div>
       <div class="cam-hint">کشیدن روی راست صفحه = دوربین</div>
     </div>
