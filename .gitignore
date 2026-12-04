@@ -1,0 +1,18 @@
+# شواهد و خروجیهای سنگین آزمون (اسکریپتها در مخزن میمانند)
+build/*.png
+build/*.log
+build/*.pid
+build/chrome-*/
+build/chrome-profile*/
+*.apk
+*.aab
+*.idsig
+*.zip
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# تنظیمات محلی محیط OpenCode (متعلق به Workspace)
+opencode.json
+.factory/
