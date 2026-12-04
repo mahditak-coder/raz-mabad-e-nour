@@ -1,4 +1,4 @@
-"""ساخت APK امضاشده 1.0.1 از خط رسمی Web-to-APK Factory.
+"""ساخت APK امضاشده 1.0.2 از خط رسمی Web-to-APK Factory.
 
 فقط در پوشهٔ بستهبندی این محصول: قفل افقی + حالت تمامصفحهٔ غوطهور با حفظ چرخهٔ
 عمر Activity. موتور اندروید Factory، کلید امضا و شناسهٔ بسته تغییری نمیکند.
@@ -66,9 +66,9 @@ opts = {
     "product_type": "game3d-web",
     "package": "com.aifactory.test.templelight",
     "label": "راز معبد نور",
-    "version": "1.0.1",
+    "version": "1.0.2",
 }
-report = {"ok": False, "engine": eng.id, "version": "1.0.1",
+report = {"ok": False, "engine": eng.id, "version": "1.0.2",
           "orientation": "landscape", "immersive": False, "stages": []}
 try:
     av = eng.available()
