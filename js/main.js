@@ -63,9 +63,11 @@ class Game {
       this.input.sens = s.sens / 100; this.input.invertY = !!s.invertY;
       this.input.speedScale = s.speed / 100;
       this.input.setControlStyle(s.ctrlSize, s.ctrlAlpha);
+      this.input.setJoyMode(s.joystick || 'fixed');
     }
     document.documentElement.style.setProperty('--ctrl-scale', String(s.ctrlSize / 100));
     document.documentElement.style.setProperty('--ctrl-alpha', String(s.ctrlAlpha / 100));
+    document.documentElement.style.setProperty('--ctrl-offset', String(s.ctrlOffset || 0) + 'px');
   }
   makeCtx() {
     const g = this;
@@ -130,7 +132,7 @@ class Game {
   newGame() {
     this.save.unlocked = 0; this.save.completed = []; this.save.journal = [];
     persist(this.save); this.ui.menuProgress(this.save);
-    this.ui.intro('پیش از آنکه خورشید بر شهر گمشده بتابد، تمدنی به نام آریانا میدانست که نورشان میتواند جهان را روشن یا نابود کند. کاوشگری جوان و همراهش نورین وارد شهر میشوند تا حقیقت را بیابند.');
+    this.ui.intro(CHAPTERS[0].name, CHAPTERS[0].intro + ' ' + CHAPTERS[0].reason, CHAPTERS[0].palette);
     this.audio.start(); this.audio.resume();
   }
   introGo() { this.loadLevel(0); }
@@ -339,9 +341,9 @@ class Game {
         this.focus.rotation.z += dt * 1.6;
         this.focus.material.opacity = .5 + Math.sin(this.t * 5) * .25;
       } else this.focus.visible = false;
-      this.stage.follow(this.player, this.input, dt);
+      this.stage.follow(this.player, this.input, dt, 8.4, this.level.root);
     } else if (this.state === 'menu' && this.level) {
-      this.input.yaw += dt * .08; this.stage.follow(this.player, this.input, dt, 10);
+      this.input.yaw += dt * .08; this.stage.follow(this.player, this.input, dt, 10, this.level.root);
     }
     this.companion.update(dt, this.t, this.player.position);
     this.stage.render();

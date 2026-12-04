@@ -29,6 +29,8 @@ export function createExplorer() {
     mesh(leg, new THREE.BoxGeometry(.3, .18, .32), leather, 0, -.62, .02);
     mesh(leg, new THREE.BoxGeometry(.34, .2, .48), leatherDark, 0, -.82, .08);
     mesh(leg, new THREE.BoxGeometry(.36, .07, .5), metal, 0, -.92, .08);
+    for (let l = 0; l < 3; l++)
+      box(leg, .18, .015, .025, cloth, 0, -.78 + l * .07, .32);
     legs.push(leg);
   }
   // تنه: کاپشن با پنلها، کمربند و بندهای کوله
@@ -52,6 +54,8 @@ export function createExplorer() {
   cyl(pack, .035, .035, .42, 6, metal, .2, .46, -.02).rotation.z = Math.PI / 2;
   box(pack, .1, .06, .1, new THREE.MeshBasicMaterial({ color: 0x9ff3e4 }), 0, .18, .26);
 
+  // گردن و یقهٔ داخلی
+  mesh(torso, new THREE.CylinderGeometry(.13, .15, .22, 10), skin, 0, .52, 0);
   // سر: چهرهٔ قابلتشخیص، مو، ابرو، چشم، بینی، دهان، عینک محافظ
   const head = new THREE.Group(); head.position.set(0, .66, 0); torso.add(head);
   const face = mesh(head, new THREE.SphereGeometry(.285, 18, 16), skin, 0, 0, .02);
@@ -84,6 +88,10 @@ export function createExplorer() {
     mesh(arm, new THREE.CapsuleGeometry(.11, .38, 4, 10), jacket, 0, -.24, 0);
     mesh(arm, new THREE.CapsuleGeometry(.095, .3, 4, 10), leather, 0, -.55, .02);
     mesh(arm, new THREE.SphereGeometry(.115, 10, 8), leatherDark, 0, -.76, .03);
+    const palm = new THREE.Group(); palm.position.set(0, -.84, .02); arm.add(palm);
+    for (let f = 0; f < 3; f++)
+      mesh(palm, new THREE.CapsuleGeometry(.028, .11, 3, 6), leatherDark,
+        (f - 1) * .062, -.09, .015);
     arms.push(arm);
   }
   // اسکنر باستانی

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080c12">
-<title>راز معبد نور</title>
+<title>راز معبد نور — راز تمدن آریانا</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23e8c37a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,87 +14,85 @@
   <div class="vignette" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- بارگذاری -->
   <section id="loading" class="screen active">
     <div class="sigil" aria-hidden="true"><span></span><span></span><span></span></div>
     <h1 class="title">راز معبد نور</h1>
-    <p class="subtitle">در حال آمادهسازی معبد…</p>
+    <p class="subtitle">در حال آمادهسازی شهر گمشده…</p>
     <div class="progress"><i id="load-bar"></i></div>
   </section>
 
-  <!-- منوی اصلی -->
+  <!-- منوی اصلی: چیدمان دوستونی بدون اسکرول اجباری -->
   <section id="menu" class="screen">
-    <div class="menu-panel">
-      <div class="emblem" aria-hidden="true">☀</div>
-      <h1 class="title">راز معبد نور</h1>
-      <p class="subtitle">پنج آزمون در دل معبد فراموششده</p>
-      <p class="subtitle2">راز تمدن آریانا</p>
-      <div class="menu-actions">
+    <div class="menu-panel home">
+      <div class="home-brand">
+        <div class="emblem" aria-hidden="true">☀</div>
+        <h1 class="title">راز معبد نور</h1>
+        <p class="subtitle2">راز تمدن آریانا</p>
+        <p class="version">نسخهٔ ۱٫۰٫۳ — ماجراجویی سهبعدی بدون مبارزه</p>
+      </div>
+      <div class="home-actions">
         <button id="btn-continue" class="btn btn-primary">ادامهٔ بازی</button>
         <button id="btn-new" class="btn">بازی جدید</button>
         <button id="btn-levels" class="btn">انتخاب مرحله</button>
         <button id="btn-journal-menu" class="btn">دفترچهٔ کاوشگر</button>
         <button id="btn-guide" class="btn">راهنما</button>
         <button id="btn-settings" class="btn">تنظیمات</button>
-        <button id="btn-about" class="btn">دربارهٔ بازی</button>
+        <button id="btn-about" class="btn">درباره</button>
       </div>
-      <p id="menu-progress" class="hint"></p>
-      <p class="version">نسخهٔ ۱٫۰٫۰ — ساختهشده با موتور سهبعدی Factory</p>
+      <p id="menu-progress" class="hint home-progress"></p>
     </div>
   </section>
 
-  <!-- انتخاب مرحله -->
   <section id="level-select" class="screen">
     <div class="panel wide">
-      <header class="panel-head"><h2>انتخاب مرحله</h2><button class="icon-btn back" data-back="menu">✕</button></header>
+      <header class="panel-head"><h2>پنج بخش دانش</h2><button class="icon-btn back" data-back="menu">✕</button></header>
       <div id="level-grid" class="level-grid"></div>
-      <p class="hint">مراحل قفلشده پس از اتمام مرحلهٔ قبل باز میشوند.</p>
+      <p class="hint">هر بخش پس از کشف بخش پیشین باز میشود.</p>
     </div>
   </section>
 
-  <!-- تنظیمات -->
   <section id="settings" class="screen">
-    <div class="panel">
+    <div class="panel wide">
       <header class="panel-head"><h2>تنظیمات</h2><button class="icon-btn back" data-back="menu">✕</button></header>
-      <label class="row"><span>موسیقی محیط</span><input id="set-music" type="range" min="0" max="100" value="55"><b id="val-music">۵۵</b></label>
-      <label class="row"><span>جلوههای صوتی</span><input id="set-sfx" type="range" min="0" max="100" value="80"><b id="val-sfx">۸۰</b></label>
-      <label class="row"><span>حساسیت دوربین</span><input id="set-sens" type="range" min="40" max="160" value="100"><b id="val-sens">۱۰۰</b></label>
-      <label class="row"><span>وارونگی عمودی دوربین</span><select id="set-invert"><option value="0">خاموش</option><option value="1">روشن</option></select></label>
-      <label class="row"><span>اندازهٔ کنترلها</span><input id="set-ctrl-size" type="range" min="80" max="130" value="100"><b id="val-ctrl-size">۱۰۰</b></label>
-      <label class="row"><span>شفافیت کنترلها</span><input id="set-ctrl-alpha" type="range" min="40" max="100" value="85"><b id="val-ctrl-alpha">۸۵</b></label>
-      <label class="row"><span>سرعت حرکت</span><input id="set-speed" type="range" min="70" max="130" value="100"><b id="val-speed">۱۰۰</b></label>
-      <label class="row"><span>کیفیت گرافیک</span>
-        <select id="set-quality">
-          <option value="high">بالا</option>
-          <option value="medium">متوسط</option>
-          <option value="low">کم (صرفهجویی باتری)</option>
-        </select>
-      </label>
-      <div class="panel-actions">
-        <button id="btn-reset" class="btn btn-danger">پاک کردن پیشرفت</button>
-        <button class="btn back" data-back="menu">بازگشت</button>
+      <div class="settings-grid">
+        <div class="settings-col">
+          <h3>صدا و تصویر</h3>
+          <label class="row"><span>موسیقی محیط</span><input id="set-music" type="range" min="0" max="100" value="55"><b id="val-music">۵۵</b></label>
+          <label class="row"><span>جلوههای صوتی</span><input id="set-sfx" type="range" min="0" max="100" value="80"><b id="val-sfx">۸۰</b></label>
+          <label class="row"><span>کیفیت گرافیک</span><select id="set-quality"><option value="high">بالا</option><option value="medium">متوسط</option><option value="low">کم</option></select></label>
+        </div>
+        <div class="settings-col">
+          <h3>کنترلها</h3>
+          <label class="row"><span>حساسیت دوربین</span><input id="set-sens" type="range" min="40" max="160" value="100"><b id="val-sens">۱۰۰</b></label>
+          <label class="row"><span>وارونگی عمودی</span><select id="set-invert"><option value="0">خاموش</option><option value="1">روشن</option></select></label>
+          <label class="row"><span>اندازهٔ دکمهها</span><input id="set-ctrl-size" type="range" min="80" max="140" value="100"><b id="val-ctrl-size">۱۰۰</b></label>
+          <label class="row"><span>شفافیت دکمهها</span><input id="set-ctrl-alpha" type="range" min="40" max="100" value="85"><b id="val-ctrl-alpha">۸۵</b></label>
+          <label class="row"><span>سرعت حرکت</span><input id="set-speed" type="range" min="70" max="130" value="100"><b id="val-speed">۱۰۰</b></label>
+          <label class="row"><span>جویاستیک</span><select id="set-joystick"><option value="fixed">ثابت</option><option value="floating">شناور</option></select></label>
+          <label class="row"><span>محل افقی دکمهها</span><input id="set-ctrl-offset" type="range" min="-15" max="15" value="0"><b id="val-ctrl-offset">۰</b></label>
+        </div>
       </div>
+      <div class="panel-actions"><button id="btn-reset" class="btn btn-danger">پاک کردن پیشرفت</button><button class="btn back" data-back="menu">بازگشت</button></div>
     </div>
   </section>
 
-  <!-- راهنما -->
   <section id="guide" class="screen">
     <div class="panel wide">
       <header class="panel-head"><h2>راهنمای سفر</h2><button class="icon-btn back" data-back="menu">✕</button></header>
       <div class="guide-grid">
-        <div class="guide-card"><span class="guide-ico">✥</span><h3>حرکت</h3><p>انگشت خود را روی سمت چپ صفحه بکشید تا چراغ حرکت ظاهر شود. با جابهجایی آن پیشروی، عقبروی و چرخش خواهید داشت.</p></div>
-        <div class="guide-card"><span class="guide-ico">◎</span><h3>دوربین</h3><p>با کشیدن انگشت روی سمت راست صفحه، دوربین را بچرخانید و زاویهٔ دید خود را تنظیم کنید.</p></div>
-        <div class="guide-card"><span class="guide-ico">✦</span><h3>تعامل</h3><p>وقتی به شیئی نزدیک شدید، دکمهٔ «تعامل» ظاهر میشود. همچنین میتوانید مستقیماً روی شیء ضربه بزنید.</p></div>
-        <div class="guide-card"><span class="guide-ico">◈</span><h3>معماها</h3><p>هر مرحله هدف ویژهای دارد. هدف را در بالای صفحه دنبال کنید و اجسام درخشان را بررسی نمایید.</p></div>
+        <div class="guide-card"><span class="guide-ico">✥</span><h3>حرکت</h3><p>جویاستیک سمت چپ؛ حرکت ۳۶۰ درجه، مورب و دویدن نرم.</p></div>
+        <div class="guide-card"><span class="guide-ico">↑</span><h3>پرش</h3><p>در حین حرکت و دویدن میشود پرید؛ سرعت پرش از حرکت شما میآید.</p></div>
+        <div class="guide-card"><span class="guide-ico">◎</span><h3>دوربین</h3><p>کشیدن انگشت در سمت راست، دوربین سومشخص را میچرخاند.</p></div>
+        <div class="guide-card"><span class="guide-ico">⌕</span><h3>بررسی و اسکن</h3><p>با بررسی، کتیبهها را بخوانید و با اسکن نورین، نشانههای پنهان را بیابید.</p></div>
       </div>
-      <div class="story"><h3>داستان</h3><p>معبد نور روزگاری روشنترین جای زمین بود. وقتی خورشید درون آن به خواب رفت، پنج مهر نگهبان پراکنده شدند. شما باید با عبور از پنج تالار، نور را دوباره برافروزید.</p></div>
+      <div class="story"><h3>داستان</h3><p>تمدن آریانا «قلب نور» را ساخت تا نور، آب و انرژی شهر را اداره کند. وقتی معلوم شد دستگاه ناایمن است، سازندگان آن را خاموش و دانش ایمناش را در پنج مکان پنهان کردند.</p></div>
       <div class="panel-actions"><button class="btn back" data-back="menu">بازگشت</button></div>
     </div>
   </section>
 
-  <!-- دفترچهٔ کاوشگر -->
+  <!-- دفترچهٔ پنج تب -->
   <section id="journal" class="screen">
-    <div class="panel wide">
+    <div class="panel wide journal-panel">
       <header class="panel-head"><h2>دفترچهٔ کاوشگر</h2><button class="icon-btn back" data-back="menu">✕</button></header>
       <div id="journal-tabs" class="journal-tabs"></div>
       <div id="journal-body" class="journal-body"></div>
@@ -102,39 +100,34 @@
     </div>
   </section>
 
-  <!-- درباره -->
   <section id="about" class="screen">
     <div class="panel">
-      <h2>راز تمدن آریانا</h2>
-      <p class="story-text">تمدنی باستانی دستگاه «قلب نور» را ساخت تا نور، آب و انرژی شهر را اداره کند. وقتی معلوم شد دستگاه ناایمن است، سازندگان آن را خاموش و دانش راهاندازی ایمن آن را در پنج مکان پنهان کردند. کاوشگری جوان با همراه شناورش نورین، باید حقیقت را کشف کند.</p>
-      <p class="hint">بازی بدون مبارزه، بر پایهٔ مشاهده، استدلال و مهندسی ساخته شده است.</p>
+      <h2>دربارهٔ بازی</h2>
+      <p class="story-text">راز معبد نور — فصل اول: راز تمدن آریانا. ماجراجویی سهبعدی سومشخص بدون مبارزه، با معماهای کارآگاهی و مهندسی. تمام متنها فارسی و بازی کاملاً آفلاین است.</p>
+      <p class="hint">ساختهشده با Three.js محلی و خط بستهبندی Factory.</p>
       <div class="panel-actions"><button class="btn back" data-back="menu">بازگشت</button></div>
     </div>
   </section>
 
-  <!-- معرفی سینمایی کوتاه -->
   <section id="intro" class="screen modal">
-    <div class="panel narrow">
-      <div class="emblem small">☀</div>
-      <h2>شهر گمشدهٔ آریانا</h2>
+    <div class="panel intro-panel">
+      <div class="intro-art" aria-hidden="true"></div>
+      <h2 id="intro-title">—</h2>
       <p class="story-text" id="intro-text">—</p>
       <div class="menu-actions"><button id="btn-intro-go" class="btn btn-primary">آغاز اکتشاف</button></div>
     </div>
   </section>
 
-  <!-- HUD جمعوجور و شفاف روی محیط بازی -->
+  <!-- HUD -->
   <div id="hud" class="hidden">
     <div class="hud-top">
       <div class="hud-mini-actions">
         <button id="btn-pause" class="hud-btn" aria-label="مکث" title="مکث">Ⅱ</button>
-        <button id="btn-hint" class="hud-btn" aria-label="راهنمای همراه" title="راهنما">✧</button>
+        <button id="btn-hint" class="hud-btn" aria-label="راهنما" title="راهنما">✧</button>
         <button id="btn-journal" class="hud-btn" aria-label="دفترچه" title="دفترچه">▤</button>
       </div>
       <div class="objective-card">
-        <div class="obj-head">
-          <span class="level-chip"><b id="chip-num">۱</b><span id="chip-name">—</span></span>
-          <span class="obj-label">هدف</span>
-        </div>
+        <div class="obj-head"><span class="level-chip"><b id="chip-num">۱</b><span id="chip-name">—</span></span><span class="obj-label">هدف</span></div>
         <span id="obj-text">—</span>
         <div class="obj-progress"><i id="obj-bar"></i></div>
       </div>
@@ -147,55 +140,45 @@
       <button id="btn-jump" class="action-btn" title="پرش" aria-label="پرش">↑<small>پرش</small></button>
     </div>
     <div id="interact-prompt" class="interact-prompt hidden">
-      <button id="btn-interact" class="interact-btn">
-        <span id="interact-label">تعامل</span><span class="interact-ico" aria-hidden="true">✦</span>
-      </button>
+      <button id="btn-interact" class="interact-btn"><span id="interact-label">تعامل</span><span class="interact-ico" aria-hidden="true">✦</span></button>
     </div>
     <div class="hud-bottom" dir="ltr">
       <div id="joy-zone" class="joy-zone"><div class="joy-base"><div id="joy-knob" class="joy-knob"></div></div></div>
       <div id="inv-bar" class="inv-bar"></div>
-      <div class="cam-hint">کشیدن روی راست صفحه = دوربین</div>
     </div>
   </div>
 
-  <!-- مکث -->
   <section id="pause" class="screen modal">
     <div class="panel narrow">
-      <h2>مکث</h2>
-      <p class="subtitle" id="pause-level">—</p>
+      <h2>مکث</h2><p class="subtitle" id="pause-level">—</p>
       <div class="menu-actions">
         <button id="btn-resume" class="btn btn-primary">ادامهٔ بازی</button>
         <button id="btn-pause-journal" class="btn">دفترچهٔ کاوشگر</button>
         <button id="btn-pause-guide" class="btn">راهنما</button>
         <button id="btn-pause-settings" class="btn">تنظیمات</button>
-        <button id="btn-quit" class="btn btn-danger">بازگشت به منو</button>
+        <button id="btn-quit" class="btn btn-danger">منوی اصلی</button>
       </div>
     </div>
   </section>
 
-  <!-- اتمام مرحله -->
   <section id="complete" class="screen modal">
     <div class="panel narrow">
       <div class="emblem small">✧</div>
-      <h2 id="complete-title">مرحله کامل شد</h2>
+      <h2 id="complete-title">بخش کشف شد</h2>
       <p class="subtitle" id="complete-desc">—</p>
       <div class="menu-actions">
-        <button id="btn-next" class="btn btn-primary">مرحلهٔ بعد</button>
-        <button id="btn-replay" class="btn">بازپریزی مرحله</button>
+        <button id="btn-next" class="btn btn-primary">بخش بعد</button>
+        <button id="btn-replay" class="btn">بازپریزی بخش</button>
         <button id="btn-complete-menu" class="btn">منوی اصلی</button>
       </div>
     </div>
   </section>
 
-  <!-- پیروزی نهایی -->
   <section id="victory" class="screen modal">
     <div class="panel">
-      <div class="emblem">☀</div>
-      <h2>نور معبد بازگشت</h2>
+      <div class="emblem">☀</div><h2>قلب نور بیدار شد</h2>
       <p class="ending" id="ending-text">—</p>
-      <div class="menu-actions">
-        <button id="btn-victory-menu" class="btn btn-primary">بازگشت به منو</button>
-      </div>
+      <div class="menu-actions"><button id="btn-victory-menu" class="btn btn-primary">منوی اصلی</button></div>
     </div>
   </section>
 </div>

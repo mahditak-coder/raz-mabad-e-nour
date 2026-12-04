@@ -246,3 +246,90 @@ h2{margin:0 0 10px;font-size:clamp(21px,4.5vw,30px);font-weight:600;color:var(--
   .action-btn{width:40px;height:40px;font-size:16px}
   .action-stack{gap:4px;bottom:calc(8px + 52px)}
 }
+
+/* ---------- 1.0.3: فونت فارسی، منوهای تطبیقی و دفترچه ---------- */
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;
+ src:url('assets/fonts/vazirmatn-arabic-400-normal.woff2') format('woff2');
+ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:500;font-display:swap;
+ src:url('assets/fonts/vazirmatn-arabic-500-normal.woff2') format('woff2');
+ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:600;font-display:swap;
+ src:url('assets/fonts/vazirmatn-arabic-600-normal.woff2') format('woff2');
+ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:700;font-display:swap;
+ src:url('assets/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
+ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;
+ src:url('assets/fonts/vazirmatn-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:600;font-display:swap;
+ src:url('assets/fonts/vazirmatn-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+html,body{font-family:'Vazirmatn','Noto Sans Arabic',Tahoma,Arial,sans-serif}
+h1,h2,h3,h4{font-weight:700;line-height:1.35}
+p{line-height:1.85}
+
+/* منوی اصلی دوستونی — بدون اسکرول عمودی اجباری */
+.menu-panel.home{width:min(920px,96vw);max-height:96vh;display:grid;
+  grid-template-columns:minmax(180px,.9fr) minmax(280px,1.1fr);
+  grid-template-areas:"brand actions" "progress actions";gap:8px 18px;padding:clamp(10px,2.2vh,22px)}
+.home-brand{grid-area:brand;align-self:center;text-align:center}
+.home-actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,1vh,9px);
+  align-content:center;max-height:82vh}
+.home-actions .btn{margin:0;padding:clamp(7px,1.7vh,13px) 10px;font-size:clamp(11px,2vw,15px)}
+.home-actions .btn-primary{grid-column:1/-1}
+.home-progress{grid-area:progress;align-self:end;margin:0;text-align:center}
+.menu-panel.home .version{margin-top:6px;font-size:clamp(9px,1.5vh,11px)}
+.menu-panel.home .emblem{width:clamp(44px,9vh,70px);height:clamp(44px,9vh,70px);font-size:clamp(24px,5vh,38px)}
+.menu-panel.home .title{font-size:clamp(24px,5.4vh,42px);margin:4px 0 0}
+.subtitle2{font-size:clamp(11px,2.2vh,15px);margin:2px 0 6px}
+
+/* تنظیمات و دفترچه چندستونی */
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,22px)}
+.settings-col{min-width:0}
+.settings-col h3{margin:0 0 6px;font-size:clamp(12px,2.2vh,15px);color:var(--teal)}
+.row{grid-template-columns:minmax(0,1fr) minmax(70px,38%) 34px;gap:6px;padding:clamp(3px,.9vh,8px) 0;
+  font-size:clamp(10px,1.9vh,13px);align-items:center}
+.row b{font-size:clamp(10px,1.8vh,12px)}
+.row select{padding:4px 6px;font-size:clamp(10px,1.8vh,12px)}
+.panel.wide{max-height:94vh;overflow-y:auto}
+.journal-panel{max-height:96vh}
+.journal-body{max-height:52vh}
+.journal-entry p{font-size:clamp(11px,1.9vh,13px)}
+.journal-map{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map-node{padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(232,195,122,.06);
+  font-size:clamp(10px,1.8vh,12px);line-height:1.7;text-align:right}
+.map-node.found{border-color:var(--teal);background:rgba(121,213,200,.1)}
+.map-node.locked{opacity:.45}
+.case-link{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:6px;border-radius:8px;
+  background:rgba(255,255,255,.04);font-size:clamp(10px,1.8vh,12px)}
+.case-link b{color:var(--gold)}
+.intro-art{height:clamp(60px,16vh,130px);border-radius:12px;margin-bottom:10px;
+  background:radial-gradient(circle at 50% 40%,rgba(232,195,122,.3),transparent 60%),
+    linear-gradient(135deg,#263a49,#13141c);border:1px solid var(--line)}
+.intro-panel{max-height:94vh;overflow:auto}
+
+/* دکمهها و اکشنها بزرگتر و قابل تنظیم */
+.hud-btn{width:clamp(36px,6.5vh,48px);height:clamp(36px,6.5vh,48px);font-size:clamp(16px,3vh,21px)}
+.action-btn{width:clamp(48px,8vh,62px);height:clamp(48px,8vh,62px);font-size:clamp(19px,3.4vh,25px)}
+.action-btn small{font-size:clamp(9px,1.5vh,11px)}
+.action-stack{right:calc(max(10px,env(safe-area-inset-right)) + var(--ctrl-offset,0px))}
+.joy-zone{width:clamp(104px,23vh,150px);height:clamp(104px,23vh,150px)}
+.interact-btn{min-height:clamp(48px,8.5vh,64px)}
+
+@media (max-height:430px){
+  .menu-panel.home{grid-template-columns:minmax(150px,.75fr) minmax(240px,1.25fr)}
+  .home-actions{grid-template-columns:1fr 1fr 1fr;gap:4px}
+  .home-actions .btn{padding:5px 6px;font-size:10px}
+  .home-actions .btn-primary{grid-column:1/-1}
+  .menu-panel.home .title{font-size:clamp(20px,4.6vh,30px)}
+  .panel,.menu-panel{padding:10px 14px}
+  .panel-head{margin-bottom:6px;padding-bottom:6px}
+  .guide-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .guide-card{padding:7px}
+  .guide-card p{font-size:10px;line-height:1.6}
+  .action-stack{gap:4px}
+}
+@media (max-width:900px) and (orientation:landscape){
+  .home-actions{grid-template-columns:1fr 1fr}
+  .settings-grid{gap:8px}
+}

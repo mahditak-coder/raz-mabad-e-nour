@@ -1,12 +1,13 @@
 // رابط کاربری، دفترچه و ذخیرهٔ ایمن (سازگار با 1.0.1)
-import { CHAPTERS } from './story.js';
+import { CHAPTERS, HERO, NOORIN, KEEPERS } from './story.js';
 export const SAVE_KEY = 'temple_of_light_save_v2';
 const OLD_KEY = 'temple_of_light_save_v1';
 const FA = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 export function fa(n) { return String(n).replace(/\d/g, d => FA[+d] || d); }
 
 const DEFAULT_SETTINGS = { music: 55, sfx: 80, sens: 100, quality: 'high',
-  invertY: false, ctrlSize: 100, ctrlAlpha: 85, speed: 100 };
+  invertY: false, ctrlSize: 100, ctrlAlpha: 85, speed: 100,
+  joystick: 'fixed', ctrlOffset: 0 };
 const blankSave = () => ({ unlocked: 0, completed: [], journal: [],
   settings: { ...DEFAULT_SETTINGS } });
 
@@ -73,6 +74,8 @@ export class UI {
     range('set-music', 'val-music', 'music'); range('set-sfx', 'val-sfx', 'sfx');
     range('set-sens', 'val-sens', 'sens'); range('set-ctrl-size', 'val-ctrl-size', 'ctrlSize');
     range('set-ctrl-alpha', 'val-ctrl-alpha', 'ctrlAlpha'); range('set-speed', 'val-speed', 'speed');
+    range('set-ctrl-offset', 'val-ctrl-offset', 'ctrlOffset');
+    $('set-joystick').onchange = e => h.setting('joystick', e.target.value);
     $('set-invert').onchange = e => h.setting('invertY', e.target.value === '1');
     $('set-quality').onchange = e => h.setting('quality', e.target.value);
     $('set-music').value = this.h.settings().music;
@@ -83,8 +86,10 @@ export class UI {
     set('set-music', s.music); set('set-sfx', s.sfx); set('set-sens', s.sens);
     set('set-ctrl-size', s.ctrlSize); set('set-ctrl-alpha', s.ctrlAlpha); set('set-speed', s.speed);
     set('set-invert', s.invertY ? '1' : '0'); set('set-quality', s.quality);
+    set('set-joystick', s.joystick || 'fixed'); set('set-ctrl-offset', s.ctrlOffset || 0);
     for (const [id, v] of [['val-music',s.music],['val-sfx',s.sfx],['val-sens',s.sens],
-      ['val-ctrl-size',s.ctrlSize],['val-ctrl-alpha',s.ctrlAlpha],['val-speed',s.speed]])
+      ['val-ctrl-size',s.ctrlSize],['val-ctrl-alpha',s.ctrlAlpha],['val-speed',s.speed],
+      ['val-ctrl-offset',s.ctrlOffset || 0]])
       if ($(id)) $(id).textContent = fa(v);
   }
   renderLevels() {
@@ -143,18 +148,50 @@ export class UI {
     if (typeof tab === 'number') this.journalTab = tab;
     const tabs = this.$('journal-tabs'), body = this.$('journal-body'), save = this.h.save();
     tabs.innerHTML = ''; body.innerHTML = '';
-    CHAPTERS.forEach((c, i) => {
+    const names = ['نقشه', 'سرنخها', 'اسناد', 'پروندهٔ معما', 'داستان'];
+    names.forEach((nm, i) => {
       const b = document.createElement('button');
       b.className = 'journal-tab' + (i === this.journalTab ? ' active' : '');
-      b.textContent = `${fa(i + 1)} ${c.name}`;
-      b.onclick = () => this.openJournal(i); tabs.appendChild(b);
+      b.textContent = nm; b.onclick = () => this.openJournal(i); tabs.appendChild(b);
     });
-    const ids = CHAPTERS[this.journalTab].clues.filter(c => save.journal.includes(c.id));
-    if (!ids.length) body.innerHTML = '<p class="journal-empty">هنوز سرنخی در این بخش نیافتهاید. کتیبهها، اسناد و اشیای درخشان را بررسی کنید.</p>';
-    else ids.forEach(c => {
+    const entry = (title, text, extra = '') => {
       const d = document.createElement('div'); d.className = 'journal-entry';
-      d.innerHTML = `<h4>${c.title}</h4><p>${c.text}</p>`; body.appendChild(d);
-    });
+      d.innerHTML = `<h4>${title}</h4><p>${text}</p>${extra}`; body.appendChild(d);
+    };
+    if (this.journalTab === 0) {
+      const wrap = document.createElement('div'); wrap.className = 'journal-map';
+      CHAPTERS.forEach((c, i) => {
+        const d = document.createElement('div');
+        const found = save.completed.includes(i), open = i <= save.unlocked;
+        d.className = 'map-node ' + (found ? 'found' : open ? '' : 'locked');
+        d.innerHTML = `<b>${fa(i + 1)} — ${c.name}</b><br>${found ? '✓ کشف شد' : open ? '◈ قابل اکتشاف' : '🔒 ناشناخته'}<br><small>${c.place}</small>`;
+        wrap.appendChild(d);
+      });
+      body.appendChild(wrap);
+    } else if (this.journalTab === 1 || this.journalTab === 2) {
+      const clues = CHAPTERS.flatMap(c => c.clues).filter(c => save.journal.includes(c.id))
+        .filter(c => this.journalTab === 1 ? !/سند|حقیقت/.test(c.title) : /سند|حقیقت/.test(c.title));
+      if (!clues.length) body.innerHTML = '<p class="journal-empty">در این دسته هنوز چیزی ثبت نشده است.</p>';
+      else clues.forEach(c => entry(c.title, c.text, `<small>${c.place} — ${c.time}</small>`));
+    } else if (this.journalTab === 3) {
+      const active = CHAPTERS[Math.min(save.unlocked, 4)];
+      entry(`پروندهٔ ${active.name}`, active.goal);
+      const known = active.clues.filter(c => save.journal.includes(c.id));
+      known.forEach(c => entry(c.title, c.text));
+      const links = ['☀ خورشید ← سه کتیبه', 'الف + (ب یا ج) ← سطح آب ۲',
+        'چرخش → فشار → خاموشی', '☁ باد ← ⬢ سنگ ← ☀ آتش'];
+      links.forEach((l, i) => {
+        const d = document.createElement('div'); d.className = 'case-link';
+        d.innerHTML = `<b>${fa(i + 1)}</b><span>${l}</span>`; body.appendChild(d);
+      });
+    } else {
+      entry(HERO.name, HERO.bio, `<small>${HERO.role}</small>`);
+      entry(NOORIN.name, NOORIN.bio, `<small>${NOORIN.role}</small>`);
+      entry(KEEPERS.name, KEEPERS.bio);
+      CHAPTERS.forEach((c, i) => {
+        if (save.completed.includes(i)) entry(`${fa(i + 1)} ${c.name}`, c.intro + ' ' + c.discovery);
+      });
+    }
     this.show('journal');
   }
   complete(index, last) {
@@ -166,6 +203,13 @@ export class UI {
   }
   victory(text) { this.$('ending-text').textContent = text; this.hideModal(); this.show('victory'); }
   pauseLevel(name) { this.$('pause-level').textContent = name; }
-  intro(text) { this.$('intro-text').textContent = text; this.show('intro'); }
+  intro(title, text, palette) {
+    this.$('intro-title').textContent = title || '';
+    this.$('intro-text').textContent = text || '';
+    const art = this.$('intro').querySelector('.intro-art');
+    if (art && palette) art.style.background =
+      `radial-gradient(circle at 50% 40%,${palette[2]}55,transparent 60%),linear-gradient(135deg,${palette[0]},${palette[1]})`;
+    this.show('intro');
+  }
   load(bar) { this.$('load-bar').style.width = bar + '%'; }
 }

@@ -272,7 +272,7 @@ export class Input {
     this.tap = null; this.keys = {}; this.joyId = null; this.camId = null;
     this._down = null;
     this.actions = { jump: false, interact: false, inspect: false, scan: false };
-    this.invertY = false; this.speedScale = 1;
+    this.invertY = false; this.speedScale = 1; this.joyMode = 'fixed';
     const stage = (el, handler) => {
       el.addEventListener('pointerdown', (e) => { e.preventDefault(); handler('down', e); }, { passive: false });
       el.addEventListener('pointermove', (e) => { e.preventDefault(); handler('move', e); }, { passive: false });
@@ -280,11 +280,7 @@ export class Input {
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     };
     // جویاستیک: دایرهٔ واقعی، دسته داخل پایه، مستقل از دوربین
-    stage(joyZone, (t, e) => {
-      if (!this.enabled) return;
-      if (t === 'down' && this.joyId === null) this.joyId = e.pointerId;
-      if (e.pointerId !== this.joyId) return;
-      if (t === 'up') { this.resetJoy(); this.joyId = null; return; }
+    const joyMove = (e) => {
       const r = joyZone.getBoundingClientRect();
       const base = joyZone.querySelector('.joy-base') || joyZone;
       const br = base.getBoundingClientRect();
@@ -294,10 +290,39 @@ export class Input {
       if (len > max) { dx = dx / len * max; dy = dy / len * max; }
       this.move.x = dx / max; this.move.y = -dy / max;
       this.knob.style.transform = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
+    };
+    this._releaseJoy = () => {
+      this.resetJoy(); this.joyId = null;
+      if (this.joyMode === 'floating') {
+        this.zone.style.position = ''; this.zone.style.left = '';
+        this.zone.style.top = ''; this.zone.style.zIndex = '';
+      }
+    };
+    stage(joyZone, (t, e) => {
+      if (!this.enabled) return;
+      if (t === 'down' && this.joyId === null) this.joyId = e.pointerId;
+      if (e.pointerId !== this.joyId) return;
+      if (t === 'up') { this._releaseJoy(); return; }
+      joyMove(e);
     });
     // دوربین فقط از ناحیهٔ آزاد سمت راست صفحه؛ لمس دکمهها به Canvas نمیرسد
     stage(canvas, (t, e) => {
       if (!this.enabled) return;
+      if (t === 'down' && this.joyMode === 'floating' && this.joyId === null &&
+          e.clientX < window.innerWidth * .45) {
+        this.joyId = e.pointerId;
+        const r = joyZone.getBoundingClientRect();
+        this.zone.style.position = 'fixed';
+        this.zone.style.left = (e.clientX - r.width / 2) + 'px';
+        this.zone.style.top = (e.clientY - r.height / 2) + 'px';
+        this.zone.style.zIndex = '5';
+        joyMove(e); return;
+      }
+      if (e.pointerId === this.joyId && this.joyMode === 'floating') {
+        if (t === 'move') joyMove(e);
+        if (t === 'up') this._releaseJoy();
+        return;
+      }
       if (t === 'down' && this.camId === null && this._down === null) {
         this._down = { id: e.pointerId, x: e.clientX, y: e.clientY,
           t: performance.now(), dx: 0, dy: 0,
@@ -333,6 +358,14 @@ export class Input {
   resetJoy() {
     this.move.x = this.move.y = 0;
     this.knob.style.transform = 'translate(-50%,-50%)';
+  }
+  setJoyMode(mode) {
+    this.joyMode = mode;
+    if (mode !== 'floating' && this.zone) {
+      this.zone.style.position = ''; this.zone.style.left = '';
+      this.zone.style.top = ''; this.zone.style.zIndex = '';
+    }
+    this._releaseJoy();
   }
   reset() {
     this.resetJoy(); this.joyId = null; this.camId = null;
@@ -383,6 +416,7 @@ export class Stage {
     c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 90;
     this.sun.shadow.bias = -.0006; this.sun.shadow.normalBias = .03;
     this.scene.add(this.sun); this.scene.add(this.sun.target);
+    this.camRay = new THREE.Raycaster();
     this.sky = null; this.resize();
     window.addEventListener('resize', () => this.resize());
   }
@@ -425,12 +459,20 @@ export class Stage {
       if (o.userData && o.userData.temp) this.scene.remove(o);
     }
   }
-  follow(target, input, dt, dist = 8.4) {
+  follow(target, input, dt, dist = 8.4, collider = null) {
     const y = input.yaw, p = input.pitch;
     const ox = Math.sin(y) * Math.cos(p) * dist;
     const oz = Math.cos(y) * Math.cos(p) * dist;
     const oy = Math.sin(p) * dist + 1.6;
     const want = new THREE.Vector3(target.position.x + ox, target.position.y + oy, target.position.z + oz);
+    if (collider) {
+      const origin = new THREE.Vector3(target.position.x, target.position.y + 1.6, target.position.z);
+      const dir = want.clone().sub(origin); const len = dir.length(); dir.normalize();
+      this.camRay.set(origin, dir); this.camRay.far = len;
+      const hits = this.camRay.intersectObjects(collider.children, true);
+      if (hits.length && hits[0].distance > .6)
+        want.copy(origin).addScaledVector(dir, Math.max(1.4, hits[0].distance - .4));
+    }
     this.camera.position.lerp(want, 1 - Math.pow(.0015, dt));
     this.camera.lookAt(target.position.x, target.position.y + 1.55, target.position.z);
     this.sun.target.position.copy(target.position);
