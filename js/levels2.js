@@ -1,7 +1,7 @@
 // مراحل ۴ و ۵ — تالار انرژی و قلب معبد
 import { THREE, mat, mesh, box, cyl, column, brazier, pedestal, crystal, mirror,
   beamMesh, setBeam, dust, water } from './engine.js';
-import { newLevel, reg, wall, act, gate, floor, wallBlock, lightShaft } from './levels.js';
+import { newLevel, reg, wall, act, gate, floor, wallBlock, lightShaft, signalDial } from './levels.js';
 
 /* ============================================================
    مرحله ۴ — تالار انرژی
@@ -9,7 +9,7 @@ import { newLevel, reg, wall, act, gate, floor, wallBlock, lightShaft } from './
 export function level4(ctx) {
   const L = newLevel();
   L.name = 'تالار انرژی';
-  L.goal = 6;
+  L.goal = 9;
   L.spawn = new THREE.Vector3(0, 0, 10);
   ctx.setEnv({ bg: 0x04100f, fog: 0x061613, density: .017, ambient: .5,
     skyColor: 0x9fe2d2, groundColor: 0x1b2b28, sun: 0xa9f0dc, sunPower: 1.4,
@@ -70,11 +70,40 @@ export function level4(ctx) {
       new THREE.MeshBasicMaterial({ color: 0x24413f }));
     s.position.set(-1.5 + i, 1.35, 13); L.root.add(s); seqLights.push(s);
   }
+  // شبکهٔ اتصال: سه واسله باید پس از گرهها هم تراز شوند
+  const conduitDefs = [[-4, 4, 1], [4, 4, 2], [0, -4, 1]];
+  const conduits = conduitDefs.map(([x, z, target], i) => {
+    const d = signalDial(L.root, x, z, i === 1 ? 0xe8c37a : 0x7fe6d4, target, 70 + i);
+    act(L, x, .6, z, 2.5, `تنظیم واسلهٔ ${toFa(i + 1)}`, () => {
+      if (seq < 4) { ctx.toast('نخست چهار گره را به ترتیب فعال کن', true); ctx.play('error'); return; }
+      const ok = d.rotate();
+      ctx.play(ok ? 'power' : 'rot');
+      if (ok) { ctx.celebrate(); ctx.toast('واسله هم تراز شد'); }
+      checkNetwork();
+    }, d);
+    return d;
+  });
   const door = gate(L.root, 0, -12.6, 5, 5, 0x6de2d0);
   const dusts = dust(L.root, 180, { x: 24, y: 9, z: 26, cx: 0, cz: 0 }, 0x7ef0d8, .11);
   const shaft = lightShaft(L.root, 0, 0, 4, 13, 0x8ff0dc, .08);
 
   L.hasOrb = false; let seq = 0;
+  function checkNetwork() {
+    const n = conduits.filter(c => c.done).length;
+    ctx.setProgress((L.hasOrb ? 1 : 0) + seq + n);
+    if (n === 3 && seq === 4) {
+      ctx.toast('شبکه کامل شد — دروازه گشوده شد');
+      ctx.celebrate(); door.setOpen(true); ctx.play('victory');
+      ctx.setObjective('وارد دروازهٔ رآکتور شوید');
+    } else if (seq === 4) ctx.setObjective('سه واسله را هم تراز کنید تا شبکه کامل شود');
+  }
+  L.hints = [
+    'گوی انرژی روی سکوی پشت سر شماست.',
+    'لوح حکاکی شده ترتیب گرهها را نشان میدهد: ۲، ۴، ۱، ۳.',
+    'پس از چهار گره، سه واسلهٔ میانی را هم تراز کن.',
+    'واسلهها به ترتیب به جایگاه ۲، ۳ و ۲ برسند.',
+    'شبکه کامل شد — از دروازه بگذر.'
+  ];
   ctx.setObjective('گوی انرژی را بگیرید و گرهها را به ترتیب لوح فعال کنید');
   ctx.setProgress(0);
   function reset() {
@@ -85,6 +114,7 @@ export function level4(ctx) {
     }
     seq = 0; ctx.setProgress(0);
     for (const s of seqLights) s.material.color.setHex(0x24413f);
+    for (const c of conduits) c.setStep(0);
   }
   function activate(i) {
     if (!L.hasOrb) { ctx.toast('ابتدا گوی انرژی را بردارید', true); ctx.play('error'); return; }
@@ -95,11 +125,10 @@ export function level4(ctx) {
       nodes[i].c.userData.core.material.emissive.setHex(0x50e0c8);
       seqLights[seq - 1].material.color.setHex(0xaffbe9);
       ctx.play('power'); ctx.toast(`گرهٔ ${toFa(i + 1)} فعال شد`);
-      ctx.setProgress(seq + (L.hasOrb ? 1 : 0));
+      ctx.celebrate(); checkNetwork();
       if (seq === 4) {
-        ctx.toast('رآکتور روشن شد — دروازه گشوده شد');
-        door.setOpen(true); ctx.play('victory');
-        ctx.setObjective('وارد دروازهٔ رآکتور شوید');
+        ctx.toast('چهار گره روشن شد — واسلهها را تنظیم کنید');
+        ctx.setObjective('سه واسله را هم تراز کنید تا شبکه کامل شود');
       }
     } else {
       reset(); ctx.toast('ترتیب اشتباه بود — گرهها خاموش شدند', true); ctx.play('error');
@@ -135,7 +164,7 @@ function toFa(n) { return '۰۱۲۳۴۵۶۷۸۹'[n] || String(n); }
 export function level5(ctx) {
   const L = newLevel();
   L.name = 'قلب معبد';
-  L.goal = 7;
+  L.goal = 8;
   L.spawn = new THREE.Vector3(0, 0, 13);
   ctx.setEnv({ bg: 0x0a0c14, fog: 0x0d101a, density: .013, ambient: .68,
     skyColor: 0xffd9a8, groundColor: 0x3a2a1a, sun: 0xffd6a0, sunPower: 2.4,
@@ -175,6 +204,14 @@ export function level5(ctx) {
     slots.push({ s, x, z, placed: false });
     act(L, x, 1.9, z, 2.4, `قرار دادن تکهٔ ${toFa(i + 1)}`, () => place(i), s);
   }
+  // تاج محراب: پیش از قرار دادن تکهها باید همتراز شود
+  const crown = signalDial(L.root, 0, -4.3, 0xffd79a, 2, 95);
+  act(L, 0, .7, -4.3, 2.5, 'همتراز کردن تاج محراب', () => {
+    const ok = crown.rotate();
+    ctx.play(ok ? 'power' : 'rot');
+    if (ok) { ctx.celebrate(); ctx.toast('تاج محراب همتراز شد — جایگاهها آماداند'); }
+    else ctx.toast(`جایگاه ${toFa(crown.step + 1)} از چهار`);
+  }, crown);
   const placeOrder = [2, 0, 1]; // ترتیب نهایی: ۳، ۱، ۲
   // بلور بزرگ
   const big = crystal(L.root, 0, 9.5, 0, 0xffd79a, 2.9);
@@ -263,24 +300,35 @@ export function level5(ctx) {
   L.hasHeavy = false; L.plateOn = false; let placed = 0, finale = false; let safe = new THREE.Vector3(0, 0, 12);
 
   function count() {
-    const n = (L.f1 ? 1 : 0) + (L.f2 ? 1 : 0) + (L.f3 ? 1 : 0) + placed;
+    const n = (L.f1 ? 1 : 0) + (L.f2 ? 1 : 0) + (L.f3 ? 1 : 0) + placed + (crown.done ? 1 : 0);
     ctx.setProgress(n);
-    if (n >= 3 && placed === 0) ctx.setObjective('سه تکه را روی محراب به ترتیب ۳، ۱، ۲ قرار دهید');
+    if (n >= 3 && placed === 0 && crown.done)
+      ctx.setObjective('سه تکه را روی محراب به ترتیب ۳، ۱، ۲ قرار دهید');
   }
   function place(i) {
     const need = placeOrder[placed];
+    if (!crown.done) { ctx.toast('نخست تاج محراب را همتراز کنید', true); ctx.play('error'); return; }
     if (!L['f' + (i + 1)]) { ctx.toast('ابتدا تکهٔ مربوط را پیدا کنید', true); ctx.play('error'); return; }
     if (i !== need) { ctx.toast('ترتیب اشتباه است — دوباره تلاش کنید', true); ctx.play('error'); return; }
     slots[i].placed = true;
     slots[i].s.userData.core.material.color.setHex(0xffe1a0);
     slots[i].s.userData.core.material.emissive.setHex(0xffb84d);
-    placed++; ctx.play('power'); ctx.toast(`تکهٔ ${toFa(i + 1)} در محراب قرار گرفت`); count();
+    placed++; ctx.play('power'); ctx.celebrate();
+    ctx.toast(`تکهٔ ${toFa(i + 1)} در محراب قرار گرفت`); count();
     if (placed === 3) {
-      finale = true; exit.setOpen(true); ctx.play('victory');
+      finale = true; exit.setOpen(true); ctx.play('victory'); ctx.celebrate();
       ctx.setObjective('معبد بیدار شد — به سوی نور نهایی بروید');
       ctx.ending('سه مهر در محراب به هم رسیدند. بلور خورشید بالا رفت و تالار پر از نور شد. معبد دوباره زنده است.');
     }
   }
+  L.hints = [
+    'آینهٔ سمت چپ را سه بار بچرخان تا پرتو به سکوی تکهٔ نخست برسد.',
+    'گوی سنگین را از سکوی راست بگیر و روی صفحهٔ فشار بگذار.',
+    'از تیغههای چرخان میان تالار بگذر و تکهٔ سوم را بردار.',
+    'تاج محراب را دو بار بچرخان تا جایگاهها فعال شوند.',
+    'تکهها را به ترتیب ۳، ۱، ۲ در محراب بگذار.',
+    'معبد بیدار شد — به سوی دروازهٔ نهایی برو.'
+  ];
   ctx.setObjective('سه تکهٔ نور را در تالار پیدا کنید');
   ctx.setProgress(0);
 
