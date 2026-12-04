@@ -1,0 +1,612 @@
+{
+  "version": "1.0.1",
+  "started": "2026-12-04T05:48:13.574Z",
+  "exceptions": [],
+  "consoleErrors": [],
+  "objectives": [
+    {
+      "level": 0,
+      "text": "دو آتشگاه را روشن، سه نشانه را همتراز و مهر را بیابید",
+      "chip": "۱",
+      "name": "ورودی معبد",
+      "bar": "0%",
+      "nonEmpty": true,
+      "matches": true,
+      "guardKeepsText": true,
+      "chipOk": true,
+      "changedObjective": "مهر خورشید را در سکوی دروازه قرار دهید"
+    },
+    {
+      "level": 1,
+      "text": "آینهها و دریچه را تنظیم کنید تا نور به دو گیرنده برسد",
+      "chip": "۲",
+      "name": "تالار آینهها",
+      "bar": "0%",
+      "nonEmpty": true,
+      "matches": true,
+      "guardKeepsText": true,
+      "chipOk": true
+    },
+    {
+      "level": 2,
+      "text": "سه چرخ دنده را تنظیم کنید تا پل باستانی گشوده شود",
+      "chip": "۳",
+      "name": "پل معلق",
+      "bar": "0%",
+      "nonEmpty": true,
+      "matches": true,
+      "guardKeepsText": true,
+      "chipOk": true
+    },
+    {
+      "level": 3,
+      "text": "گوی انرژی را بگیرید و گرهها را به ترتیب لوح فعال کنید",
+      "chip": "۴",
+      "name": "تالار انرژی",
+      "bar": "0%",
+      "nonEmpty": true,
+      "matches": true,
+      "guardKeepsText": true,
+      "chipOk": true,
+      "changedObjective": "سه واسله را هم تراز کنید تا شبکه کامل شود"
+    },
+    {
+      "level": 4,
+      "text": "سه تکهٔ نور را در تالار پیدا کنید",
+      "chip": "۵",
+      "name": "قلب معبد",
+      "bar": "0%",
+      "nonEmpty": true,
+      "matches": true,
+      "guardKeepsText": true,
+      "chipOk": true
+    }
+  ],
+  "solve": [
+    {
+      "level": 0,
+      "state": "complete",
+      "objectiveAfter": "از دروازهٔ گشوده عبور کنید",
+      "progressBar": "100%",
+      "ended": true
+    },
+    {
+      "level": 1,
+      "state": "complete",
+      "objectiveAfter": "از دروازهٔ تالار آینهها عبور کنید",
+      "progressBar": "80%",
+      "ended": true
+    },
+    {
+      "level": 2,
+      "state": "complete",
+      "objectiveAfter": "از پل و سکوها بگذرید و اهرم را بکشید",
+      "progressBar": "80%",
+      "ended": true
+    },
+    {
+      "level": 3,
+      "state": "complete",
+      "objectiveAfter": "وارد دروازهٔ رآکتور شوید",
+      "progressBar": "88.8889%",
+      "ended": true
+    },
+    {
+      "mirrorResult": "{\"f1\":true,\"obj\":\"سه تکهٔ نور را در تالار پیدا کنید\"}",
+      "level": 4,
+      "state": "victory",
+      "objectiveAfter": "معبد بیدار شد — به سوی نور نهایی بروید",
+      "progressBar": "87.5%",
+      "ended": true
+    }
+  ],
+  "controls": {
+    "hintButton": {
+      "shownToast": true,
+      "stateUnchanged": true
+    },
+    "pauseButton": {
+      "state": "paused",
+      "inputDisabled": true
+    },
+    "afterResume": {
+      "state": "playing",
+      "inputEnabled": true,
+      "moveZero": true
+    },
+    "multiTouch": {
+      "before": {
+        "yaw": 0,
+        "mx": 0
+      },
+      "during": {
+        "yaw": -0.3,
+        "mx": 0.970142500145332
+      },
+      "cameraMoved": true,
+      "joystickMoved": true
+    },
+    "interactButton": {
+      "rect": {
+        "x": 1061.265625,
+        "y": 575.53125,
+        "w": 208.734375,
+        "h": 47.46875
+      },
+      "cameraStable": true,
+      "clickable": true
+    },
+    "leftDragIgnored": true,
+    "inventoryEmpty": true,
+    "inventoryFull": {
+      "n": 3,
+      "inside": true
+    }
+  },
+  "layout": [
+    {
+      "size": "720×360",
+      "vw": 720,
+      "vh": 360,
+      "obj": {
+        "x": 8,
+        "y": 6,
+        "r": 284.140625,
+        "b": 59.109375,
+        "w": 276.140625,
+        "h": 53.109375,
+        "over": "hidden",
+        "ell": "clip"
+      },
+      "joy": {
+        "x": 8,
+        "y": 268,
+        "r": 92,
+        "b": 352,
+        "w": 84,
+        "h": 84,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "inter": {
+        "x": 536.625,
+        "y": 310,
+        "r": 710,
+        "b": 350,
+        "w": 173.375,
+        "h": 40,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "pause": {
+        "x": 682,
+        "y": 6,
+        "r": 712,
+        "b": 36,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "hint": {
+        "x": 682,
+        "y": 42,
+        "r": 712,
+        "b": 72,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "toast": {
+        "x": 268.7421875,
+        "y": 52,
+        "r": 451.2578125,
+        "b": 82.5,
+        "w": 182.515625,
+        "h": 30.5,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "overlapJoyInteract": false,
+      "overlapObjPause": false,
+      "overlapToastInteract": false,
+      "allInside": true,
+      "joySquare": true,
+      "textFits": true,
+      "textHeightFits": true,
+      "ellipsis": true,
+      "pass": true
+    },
+    {
+      "size": "800×360",
+      "vw": 800,
+      "vh": 360,
+      "obj": {
+        "x": 8,
+        "y": 6,
+        "r": 286.703125,
+        "b": 59.109375,
+        "w": 278.703125,
+        "h": 53.109375,
+        "over": "hidden",
+        "ell": "clip"
+      },
+      "joy": {
+        "x": 8,
+        "y": 268,
+        "r": 92,
+        "b": 352,
+        "w": 84,
+        "h": 84,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "inter": {
+        "x": 615.65625,
+        "y": 310,
+        "r": 790,
+        "b": 350,
+        "w": 174.34375,
+        "h": 40,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "pause": {
+        "x": 762,
+        "y": 6,
+        "r": 792,
+        "b": 36,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "hint": {
+        "x": 762,
+        "y": 42,
+        "r": 792,
+        "b": 72,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "toast": {
+        "x": 306.7421875,
+        "y": 52,
+        "r": 493.2578125,
+        "b": 82.5,
+        "w": 186.515625,
+        "h": 30.5,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "overlapJoyInteract": false,
+      "overlapObjPause": false,
+      "overlapToastInteract": false,
+      "allInside": true,
+      "joySquare": true,
+      "textFits": true,
+      "textHeightFits": true,
+      "ellipsis": true,
+      "pass": true
+    },
+    {
+      "size": "854×393",
+      "vw": 854,
+      "vh": 393,
+      "obj": {
+        "x": 8,
+        "y": 6,
+        "r": 288.421875,
+        "b": 59.109375,
+        "w": 280.421875,
+        "h": 53.109375,
+        "over": "hidden",
+        "ell": "clip"
+      },
+      "joy": {
+        "x": 8,
+        "y": 301,
+        "r": 92,
+        "b": 385,
+        "w": 84,
+        "h": 84,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "inter": {
+        "x": 669.25,
+        "y": 343,
+        "r": 844,
+        "b": 383,
+        "w": 174.75,
+        "h": 40,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "pause": {
+        "x": 816,
+        "y": 6,
+        "r": 846,
+        "b": 36,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "hint": {
+        "x": 816,
+        "y": 42,
+        "r": 846,
+        "b": 72,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "toast": {
+        "x": 333.7421875,
+        "y": 52,
+        "r": 520.2578125,
+        "b": 82.5,
+        "w": 186.515625,
+        "h": 30.5,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "overlapJoyInteract": false,
+      "overlapObjPause": false,
+      "overlapToastInteract": false,
+      "allInside": true,
+      "joySquare": true,
+      "textFits": true,
+      "textHeightFits": true,
+      "ellipsis": true,
+      "pass": true
+    },
+    {
+      "size": "915×412",
+      "vw": 915,
+      "vh": 412,
+      "obj": {
+        "x": 8,
+        "y": 6,
+        "r": 290.359375,
+        "b": 59.109375,
+        "w": 282.359375,
+        "h": 53.109375,
+        "over": "hidden",
+        "ell": "clip"
+      },
+      "joy": {
+        "x": 8,
+        "y": 320,
+        "r": 92,
+        "b": 404,
+        "w": 84,
+        "h": 84,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "inter": {
+        "x": 730.25,
+        "y": 362,
+        "r": 905,
+        "b": 402,
+        "w": 174.75,
+        "h": 40,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "pause": {
+        "x": 877,
+        "y": 6,
+        "r": 907,
+        "b": 36,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "hint": {
+        "x": 877,
+        "y": 42,
+        "r": 907,
+        "b": 72,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "toast": {
+        "x": 364.2421875,
+        "y": 52,
+        "r": 550.7578125,
+        "b": 82.5,
+        "w": 186.515625,
+        "h": 30.5,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "overlapJoyInteract": false,
+      "overlapObjPause": false,
+      "overlapToastInteract": false,
+      "allInside": true,
+      "joySquare": true,
+      "textFits": true,
+      "textHeightFits": true,
+      "ellipsis": true,
+      "pass": true
+    },
+    {
+      "size": "960×440",
+      "vw": 960,
+      "vh": 440,
+      "obj": {
+        "x": 8,
+        "y": 6,
+        "r": 291.109375,
+        "b": 59.71875,
+        "w": 283.109375,
+        "h": 53.71875,
+        "over": "hidden",
+        "ell": "clip"
+      },
+      "joy": {
+        "x": 8,
+        "y": 348,
+        "r": 92,
+        "b": 432,
+        "w": 84,
+        "h": 84,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "inter": {
+        "x": 763.25,
+        "y": 388,
+        "r": 950,
+        "b": 430,
+        "w": 186.75,
+        "h": 42,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "pause": {
+        "x": 922,
+        "y": 6,
+        "r": 952,
+        "b": 36,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "hint": {
+        "x": 922,
+        "y": 42,
+        "r": 952,
+        "b": 72,
+        "w": 30,
+        "h": 30,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "toast": {
+        "x": 386.7421875,
+        "y": 58,
+        "r": 573.2578125,
+        "b": 88.5,
+        "w": 186.515625,
+        "h": 30.5,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "overlapJoyInteract": false,
+      "overlapObjPause": false,
+      "overlapToastInteract": false,
+      "allInside": true,
+      "joySquare": true,
+      "textFits": true,
+      "textHeightFits": true,
+      "ellipsis": true,
+      "pass": true
+    },
+    {
+      "size": "1280×720",
+      "vw": 1280,
+      "vh": 720,
+      "obj": {
+        "x": 8,
+        "y": 6,
+        "r": 352.109375,
+        "b": 74.75,
+        "w": 344.109375,
+        "h": 68.75,
+        "over": "hidden",
+        "ell": "clip"
+      },
+      "joy": {
+        "x": 8,
+        "y": 580,
+        "r": 140,
+        "b": 712,
+        "w": 132,
+        "h": 132,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "inter": {
+        "x": 1043.296875,
+        "y": 656,
+        "r": 1270,
+        "b": 710,
+        "w": 226.703125,
+        "h": 54,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "pause": {
+        "x": 1234.5625,
+        "y": 6,
+        "r": 1272,
+        "b": 43.4375,
+        "w": 37.4375,
+        "h": 37.4375,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "hint": {
+        "x": 1234.5625,
+        "y": 49.4375,
+        "r": 1272,
+        "b": 86.875,
+        "w": 37.4375,
+        "h": 37.4375,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "toast": {
+        "x": 527.0390625,
+        "y": 93.59375,
+        "r": 752.9609375,
+        "b": 133.84375,
+        "w": 225.921875,
+        "h": 40.25,
+        "over": "visible",
+        "ell": "clip"
+      },
+      "overlapJoyInteract": false,
+      "overlapObjPause": false,
+      "overlapToastInteract": false,
+      "allInside": true,
+      "joySquare": true,
+      "textFits": true,
+      "textHeightFits": true,
+      "ellipsis": true,
+      "pass": true
+    }
+  ],
+  "save": {
+    "unlocked": 2,
+    "completed": [
+      0,
+      1
+    ],
+    "settings": {
+      "music": 55,
+      "sfx": 80,
+      "sens": 100,
+      "quality": "high"
+    },
+    "musicLabel": "۵۵"
+  },
+  "offline": {
+    "external": [],
+    "count": 0
+  },
+  "screens": [],
+  "cssSafeArea": true
+}
